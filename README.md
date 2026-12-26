@@ -25,7 +25,7 @@ O código da interface está em `site/`. O build valida os ficheiros contra o in
 - Ferramentas locais, jogos de palavras, Campo Minado e Cobrinha.
 - Sons de monitor e ambiente, com 30 instrumentais lo-fi originais criados com Sound.
 
-Os quatro currículos de publicação estão em `site/cv/`. As cópias de publicação preservam o conteúdo dos documentos. Os jogos de fornecedores externos e as chaves de serviços ficam fora do pacote. Os adaptadores de jogos externos permanecem inativos. A pasta `adapters/` fica fora do site compilado.
+Os quatro currículos de publicação estão em `site/cv/`. As cópias de publicação preservam o conteúdo dos documentos. Os jogos de fornecedores externos e as chaves de serviços ficam fora do pacote. Word Guess usa a incorporação oficial da PixPause. Os restantes adaptadores externos permanecem inativos. A pasta `adapters/` fica fora do site compilado.
 
 ## Serviços opcionais
 

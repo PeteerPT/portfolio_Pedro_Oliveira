@@ -23,6 +23,10 @@ if(allowed.filter(resume).length!==4)throw Error('Currículos incompletos.');
 if(allowed.some(n=>!resume(n)&&!/^(?:projetos\/)?[A-Za-z0-9_-]+\.(?:js|html|css|mp3|webp|svg|png|txt)$/.test(n)))throw Error('Verifique o inventário.');
 if(JSON.stringify(files(site).sort())!==JSON.stringify(allowed))throw Error('Origem diferente do inventário.');
 const preview=process.env.VERCEL_ENV==='preview';
+if(process.env.VERCEL==='1'){
+ const {provision}=await import('./neon.mjs');
+ await provision(process.env);
+}
 if(files(out).some(n=>!allowed.includes(n)&&!(preview&&n==='validacao.html')))throw Error('Use uma pasta de saída limpa.');
 for(const name of allowed){
  const data=readFileSync(join(site,name));

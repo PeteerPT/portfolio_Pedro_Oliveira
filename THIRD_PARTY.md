@@ -24,3 +24,5 @@ As funções usam [node-postgres](https://github.com/brianc/node-postgres), dist
 ## Marcas
 
 PO95 é um portfólio independente inspirado nas interfaces dos anos 90. Não é um produto oficial de Microsoft ou Mojang e não é patrocinado nem aprovado por estas entidades. Os nomes de sistemas e jogos são referências descritivas. Os jogos de terceiros e o emulador DOS não são distribuídos neste repositório.
+
+[Word Guess, da PixPause](https://pixpause.com/games/wordle/), é apresentado através do iframe fornecido pelo autor na secção “Embed Word Guess on Your Website”. O jogo continua alojado na PixPause. Os controlos e a ligação de crédito estão disponíveis na janela do jogo.

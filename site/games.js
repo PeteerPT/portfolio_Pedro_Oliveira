@@ -214,7 +214,7 @@
 
 
   // Only rights-cleared providers can be enabled in this distribution.
-  const permittedExternalGames=new Set();
+  const permittedExternalGames=new Set(['wordle']);
   function unavailable(id){
     const app=document.getElementById(id);
     const shell=document.createElement('div');
