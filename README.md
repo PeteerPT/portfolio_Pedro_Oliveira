@@ -31,4 +31,18 @@ Os quatro currículos de publicação estão em `site/cv/`. As cópias de public
 
 A configuração da Vercel define duas funções HTTP em `api/`. A classificação partilhada depende de PostgreSQL, com o esquema em `db/001.sql`. As variáveis de ligação, de controlo de abuso e de correio são exclusivas do servidor. Sem configuração, o navegador mantém os recordes pessoais e o formulário indica que o envio está indisponível. Os testes usam apenas dados fictícios e nunca enviam correio.
 
+### Proteção do formulário
+
+O visitante pede um código de seis algarismos. Só o pedido seguinte, com o código correto e o mesmo endereço, pode enviar a mensagem ao titular. Os pedidos de código usam texto fixo, sem conteúdo escrito pelo visitante. Os dados da empresa são facultativos. A confirmação prova acesso à caixa de correio naquele momento.
+
+| Controlo | Códigos | Mensagens |
+|---|---|---|
+| Por IPv4 ou prefixo IPv6 /64 | 3 em 15 min e 8 em 24 h | 3 em 15 min e 8 em 24 h |
+| Por endereço normalizado | 1 em 90 s, 3 por hora e 5 em 24 h | 3 em 24 h |
+| Por ambiente | 8 por hora e 24 em 24 h | 6 por hora e 20 em 24 h |
+
+Cada código expira em 10 minutos, admite cinco tentativas e só pode ser usado uma vez. Um novo pedido da mesma origem para a mesma caixa invalida o anterior. As reservas e a utilização do código ficam na mesma transação PostgreSQL, antes do envio pela Resend. Uma falha do fornecedor também consome a reserva. Um pedido repetido com o mesmo endereço normalizado, assunto e texto é bloqueado durante 24 horas.
+
+O servidor depende do cabeçalho de origem gerido pela Vercel. A aplicação só grava identificadores HMAC, desafios aleatórios, contagens e tempos nas tabelas do formulário. Exclui logicamente registos expirados e limpa-os na próxima transação de contacto. Sem tráfego podem permanecer até ao próximo pedido. A entrega e as caixas de correio têm as suas próprias políticas de conservação. A quota da classificação é independente, com 8 pedidos por origem e 30 no total por minuto e um intervalo de 3 segundos por jogador.
+
 [Fontes e atribuições](THIRD_PARTY.md)

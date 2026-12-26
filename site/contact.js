@@ -9,10 +9,10 @@
   resend:['Reenviar código','Resend code','Renvoyer le code','Reenviar código'],
   label:['Código de 6 algarismos','6-digit code','Code à 6 chiffres','Código de 6 dígitos'],
   privacy:[
-   'O Resend envia o código e a mensagem. O código não é guardado em claro. Os limites de envio usam identificadores pseudónimos durante 24 h. Evita dados sensíveis.',
-   'Resend delivers the code and the message. The code is not stored in plain text. Sending limits use pseudonymous identifiers for 24 hours. Avoid sensitive details.',
-   'Resend envoie le code et le message. Le code n’est pas stocké en clair. Les limites d’envoi utilisent des identifiants pseudonymes pendant 24 h. Évite les données sensibles.',
-   'Resend envía el código y el mensaje. El código no se guarda en texto plano. Los límites de envío usan identificadores seudónimos durante 24 h. Evita datos sensibles.'
+   'A Resend envia o código para ti e a mensagem para Pedro. Usamos o teu email para responder e identificadores pseudónimos para limitar envios em 24 h. Evita dados sensíveis.',
+   'Resend emails you the code and delivers your message to Pedro. We use your email to reply and pseudonymous identifiers to limit requests over 24 hours. Avoid sensitive details.',
+   'Resend t’envoie le code et transmet ton message à Pedro. Ton adresse sert à te répondre. Des identifiants pseudonymes limitent les envois sur 24 h. Évite les données sensibles.',
+   'Resend te envía el código y entrega tu mensaje a Pedro. Usamos tu correo para responder e identificadores seudónimos para limitar los envíos en 24 h. Evita datos sensibles.'
   ],
   first:[
    'Primeiro, confirma o teu email. A mensagem só será enviada ao escolheres «Enviar mensagem».',
@@ -46,7 +46,7 @@
   rate_limited:['Atingiste o limite de pedidos.','Request limit reached.','Limite de demandes atteinte.','Has alcanzado el límite de solicitudes.'],
   too_fast:['Aguarda antes de voltar a tentar.','Wait before trying again.','Patiente avant de réessayer.','Espera antes de volver a intentarlo.'],
   duplicate:['Já recebemos um pedido igual. Não confirmámos um novo envio.','An identical request was already received. No new send was confirmed.','Une demande identique a déjà été reçue. Aucun nouvel envoi confirmé.','Ya se recibió una solicitud idéntica. No se ha confirmado otro envío.'],
-  wait:['Aguarda {n} s.','Wait {n} s.','Patiente {n} s.','Espera {n} s.'],
+  wait:['Aguarda {n}.','Wait {n}.','Patiente {n}.','Espera {n}.'],
   valid:['Código válido por mais {n}.','Code valid for another {n}.','Code valable encore {n}.','Código válido durante {n} más.'],
   again:['Novo código em {n} s.','New code in {n} s.','Nouveau code dans {n} s.','Nuevo código en {n} s.']
  };
@@ -63,6 +63,7 @@
  const row=btn.closest('.send');
  row.before(section);
  row.style.flexWrap='wrap';
+ btn.style.maxWidth='100%';
  info.style.flex='1 1 235px';
  section.querySelector('.send').style.flexWrap='wrap';
  code.style.cssText='max-width:100%;flex:1 1 125px;min-width:0;letter-spacing:.24em;font:18px Consolas,monospace';
@@ -125,7 +126,8 @@
    text(codeInfo,t('valid',time)+(retry?' '+t('again',retry):''));
   }
   const notice=checking?t('checking'):!ready?t('unavailable'):(challenge||state==='sent'?'':t('first')+' ')+t('privacy');
-  text(info,(wait?t('wait',wait)+' ':'')+notice);
+  const duration=wait<120?wait+' s':[Math.floor(wait/3600),Math.floor(wait/60)%60,wait%60].map(n=>String(n).padStart(2,'0')).join(':');
+  text(info,(wait?t('wait',duration)+' ':'')+notice);
   const msg=blockedUntil?reason:state;
   result.className=msg&&!['requesting','requested','sending','sent'].includes(msg)?'failure':'';
   text(result,msg?t(msg):'');
@@ -190,6 +192,9 @@
   f.addEventListener('input',()=>{
    f.setCustomValidity('');
    if(busy)return;
+   if(reason==='duplicate'&&['subject','message','email'].includes(f.name)){
+    blockedUntil=0;reason='';remember();
+   }
    if(['invalid','invalid_code','sent'].includes(state))state='';
    display();
   });
