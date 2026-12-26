@@ -1,3 +1,26 @@
+import { createHmac } from 'node:crypto';
+import { isIP } from 'node:net';
+
+// Vercel terminates the public connection. Never use a caller's XFF chain.
+// Group temporary IPv6 addresses by /64, including zero-compressed spellings.
+export function actorKey(request,env,scope) {
+  const raw=request.headers.get('x-vercel-forwarded-for')||'';
+  const version=isIP(raw),secret=env.CONTACT_LIMIT_SECRET;
+  if(!version||raw.includes('%')||typeof secret!=='string'||secret.length<32)return null;
+  let net=raw;
+  if(version===6){
+    const canon=new URL('http://['+raw+']/').hostname.slice(1,-1);
+    const [left,right]=canon.split('::');
+    const a=left?left.split(':'):[],b=right?right.split(':'):[];
+    const groups=a.concat(Array(8-a.length-b.length).fill('0'),b);
+    if(groups.slice(0,6).join(':')==='0:0:0:0:0:ffff'){
+      const bytes=parseInt(groups[6]+groups[7].padStart(4,'0'),16);
+      net=[bytes>>>24,(bytes>>>16)&255,(bytes>>>8)&255,bytes&255].join('.');
+    }else net=groups.slice(0,4).join(':')+'::/64';
+  }
+  return createHmac('sha256',secret).update(JSON.stringify(['quota',net,scope])).digest('hex');
+}
+
 export function reply(status, body, extra = {}) {
   return Response.json(body, { status, headers: {
     'Cache-Control':'private, no-store', 'X-Content-Type-Options':'nosniff', ...extra

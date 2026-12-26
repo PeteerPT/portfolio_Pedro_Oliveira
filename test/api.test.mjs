@@ -14,13 +14,16 @@ function tempDB(t) {
   const local = new DatabaseSync(':memory:');
   local.exec('CREATE TABLE snake_best(player TEXT PRIMARY KEY, nick TEXT, score INTEGER, updated INTEGER);' +
     'CREATE TABLE snake_quota(bucket INTEGER PRIMARY KEY, attempts INTEGER);' +
-    'CREATE TABLE contact_attempt(actor TEXT, created INTEGER);');
+    'CREATE TABLE snake_origin(actor TEXT,bucket INTEGER,attempts INTEGER,PRIMARY KEY(actor,bucket));' +
+    'CREATE TABLE contact_code(challenge TEXT PRIMARY KEY,actor TEXT,mailbox TEXT,proof TEXT,expires INTEGER,tries INTEGER);' +
+    'CREATE TABLE contact_attempt(actor TEXT, created INTEGER,kind TEXT,identity_key TEXT,fingerprint TEXT);');
   t.after(()=>local.close());
   const db = {
     local, released:0, locks:[],
     async connect(){return db},
     release(){this.released++},
     async query(statement,params=[]) {
+      if (statement.startsWith('SELECT has_schema_privilege')) return {rows:[{ready:true}]};
       if (statement.startsWith('SELECT pg_advisory_xact_lock')) {this.locks.push(params[0]);return}
       if (statement.startsWith('SET LOCAL')) return;
       const sql = statement.replace('BEGIN ISOLATION LEVEL READ COMMITTED','BEGIN')
@@ -156,44 +159,118 @@ test('contact readiness is read-only and fails closed on proxy or database error
   assert.equal(queries,0);
   assert.deepEqual(await probe(null),{enabled:false});
   assert.deepEqual(await probe(false),{enabled:false});
-  assert.deepEqual(await probe(true),{enabled:true});
+  const fresh=await probe(true);
+  assert(fresh.enabled&&fresh.verification&&fresh.token&&fresh.wait===2);
   assert.equal(queries,3);
 });
 
-test('contact checks fields, routes mail to the server recipient and records no raw IP',async t=>{
-  const db=tempDB(t),sent=[];
-  const post=data=>contact(make('contacto',data),env,()=>db,async(url,params)=>{
-    sent.push({url,params});return Response.json({id:'simulated-receipt'});
-  });
-  for (const invalid of [{website:'bot'},{email:'invalid'},{title:'a\ncc:'},{to:'intruder@example.invalid'},{message:''}])
-    assert.equal((await post({...fields,...invalid})).status,400);
+function harness(t,ip='192.0.2.1') {
+  const db=tempDB(t),calls=[];
+  let now=Date.now(),receipt={id:'mocked'};
+  t.mock.method(Date,'now',()=>now);
+  const post=async(data,headers={})=>contact(make('contacto',data,{'x-vercel-forwarded-for':ip,...headers}),env,()=>db,
+    async (url,opt)=>{
+      const mail=JSON.parse(opt.body);
+      calls.push({url,mail,key:opt.headers['Idempotency-Key']});
+      return Response.json(receipt);
+    });
+  const step=seconds=>{now+=seconds*1000};
+  const get=async()=>{const r=await post();step(3);return (await r.json()).token};
+  const ask=(token,email=fields.email)=>({action:'verify',email,token,lang:'pt',website:''});
+  const proof=async(email=fields.email)=>{
+    const token=await get();
+    const res=await post(ask(token,email));
+    assert.equal(res.status,200);
+    const {challenge,requested}=await res.json();
+    assert(requested);assert.match(challenge,/^[a-f0-9]{32}$/);
+    return {...fields,email,token,challenge,code:calls.at(-1).mail.text.match(/\b\d{6}\b/)[0]};
+  };
+  return {db,calls,post,step,get,ask,proof,receipt:r=>{receipt=r}};
+}
+
+test('direct API, signed dwell time, expired or tampered tokens, headers, honeypot, length, malformed input',async t=>{
+  const {post,calls,step,ask}=harness(t);
+  const {token}=await (await post()).json();
+  assert.equal((await post(fields)).status,403);
+  const early=await post(ask(token));
+  assert.equal(early.status,429);assert.equal(early.headers.get('retry-after'),'2');
+  step(3);
+  assert.equal((await post(ask(token+'x'))).status,403);
+  assert.equal((await post(ask(token),{'x-vercel-forwarded-for':'192.0.2.2'})).status,403);
+  assert.equal((await post(ask(token),{'x-vercel-forwarded-for':'','x-forwarded-for':'192.0.2.1'})).status,403);
+  for(const bad of [{website:'bot'},{email:'x@@invalid.net'},{email:'.bad@example.invalid'},{email:'x@example.invalid\r\nCc:other'},
+    {email:'x@example..org'},{lang:'__proto__'},{to:'other'},{message:'free text'},{subject:'hi'}])
+    assert.equal((await post({...ask(token),...bad})).status,400);
+  for(const bad of [{website:'bot'},{title:'a\ncc:'},{to:'intruder@example.invalid'},{message:''},{name:'a'.repeat(81)}])
+    assert.equal((await post({...fields,...bad})).status,400);
   assert.equal((await post({...fields,message:'x'.repeat(17000)})).status,413);
-  assert.deepEqual(await (await post(fields)).json(),{sent:true});
-  assert.equal(sent.length,1);
-  assert.equal(sent[0].url,'https://api.resend.com/emails');
-  const mail=JSON.parse(sent[0].params.body);
-  assert.deepEqual(mail.to,[env.CONTACT_TO]);assert.equal(mail.from,env.CONTACT_FROM);
-  assert.equal(mail.reply_to,fields.email);
-  const actor=db.local.prepare('SELECT actor FROM contact_attempt').get().actor;
-  assert.match(actor,/^[a-f0-9]{64}$/);
-  assert(!JSON.stringify(mail).includes('192.0.2.1'));
+  assert.equal((await post(ask(token),{'content-type':'text/plain'})).status,415);
+  step(7200);assert.equal((await post(ask(token))).status,403);
+  assert.equal(calls.length,0);
 });
 
-test('contact quotas and failure receipts',async t=>{
-  const db=tempDB(t);let hits=0;
-  const post=(opts={},ip=1)=>contact(make('contacto',fields,{'x-vercel-forwarded-for':'192.0.2.'+ip}),env,()=>db,
-    async()=>{hits++;return Response.json(opts)});
-  assert.equal((await post()).status,502);
-  assert.equal((await post({id:'x',error:true})).status,502);
-  assert.equal((await post({id:'x'})).status,200);
-  assert.equal((await post({id:'x'})).status,429);
-  assert.equal(hits,3);
-  for(let n=2;n<=13;n++)assert.equal((await post({id:'x'},n)).status,200);
-  assert.equal((await post({id:'x'},14)).status,429);
-  db.local.exec('UPDATE contact_attempt SET created=created-3605');
-  for(let n=0;n<45;n++)db.local.prepare('INSERT INTO contact_attempt VALUES (?,?)').run('0'.repeat(64),Math.floor(Date.now()/1000)-7200);
-  assert.equal((await post({id:'x'},14)).status,429);
-  db.local.exec('UPDATE contact_attempt SET created=created-86401');
-  assert.equal((await post({id:'x'},14)).status,200);
-  assert.equal(db.local.prepare('SELECT COUNT(*) AS n FROM contact_attempt').get().n,1);
+test('OTP is private, bound to address and network, single-use, with fixed transactional content',async t=>{
+  const {db,calls,proof,post}=harness(t);
+  const payload=await proof();
+  assert.equal(calls.length,1);
+  const first=calls[0];
+  assert.deepEqual(first.mail.to,[fields.email]);assert.equal(first.mail.reply_to,undefined);
+  assert(!first.mail.text.includes(fields.message));assert(!first.mail.text.includes(fields.name));
+  const rows=db.local.prepare('SELECT * FROM contact_code').all();
+  assert.equal(rows.length,1);assert.match(rows[0].proof,/^[a-f0-9]{64}$/);
+  assert(!Object.values(rows[0]).includes(payload.code));
+  assert.equal((await post({...payload,email:'other@example.invalid'})).status,403);
+  assert.equal((await post(payload,{'x-vercel-forwarded-for':'192.0.2.2'})).status,403);
+  const wrong=String((Number(payload.code)+1)%1000000).padStart(6,'0');
+  assert.equal((await post({...payload,code:wrong})).status,400);
+  assert.deepEqual(await (await post(payload)).json(),{sent:true});
+  assert.equal((await post(payload)).status,403);
+  assert.equal(calls.length,2);
+  const {mail,url,key}=calls[1];assert.notEqual(key,first.key);
+  assert.equal(url,'https://api.resend.com/emails');assert.deepEqual(mail.to,[env.CONTACT_TO]);
+  assert.equal(mail.from,env.CONTACT_FROM);assert.equal(mail.reply_to,fields.email);
+  const stored=JSON.stringify(db.local.prepare('SELECT * FROM contact_attempt').all());
+  for(const v of ['192.0.2.1',fields.email,fields.message])assert(!stored.includes(v));
+  assert.equal(db.local.prepare('SELECT COUNT(*) AS n FROM contact_code').get().n,0);
+});
+
+test('5 tries, resend delay, TTL and revocation',async t=>{
+  const {calls,post,step,ask,proof}=harness(t);
+  const a=await proof(),bad=a.code==='000000'?'111111':'000000';
+  for(let i=1;i<=5;i++)assert.equal((await post({...a,code:bad})).status,i<5?400:403);
+  assert.equal((await post(a)).status,403);
+  assert.equal((await post(ask(a.token))).status,429);
+  step(91);const b=await proof();
+  step(91);const c=await proof();
+  assert.equal((await post(b)).status,403);
+  step(601);assert.equal((await post(c)).status,403);assert.equal(calls.length,3);
+});
+
+test('50 fictitious emails, spoofed XFF, rotating IPv6 addresses and retry window',async t=>{
+  const {calls,get,post,ask,step}=harness(t,'2001:db8:0:1::1');
+  const token=await get();
+  for(let n=1;n<=50;n++){
+    const r=await post(ask(token,'qa'+n+'@example.invalid'),{'x-forwarded-for':'203.0.113.'+n,'x-vercel-forwarded-for':'2001:0db8:0000:0001::'+n});
+    assert.equal(r.status,n<=3?200:429);
+    if(n>3)assert.equal(Number(r.headers.get('retry-after')),900);
+  }
+  assert.equal(calls.length,3);step(901);
+  assert.equal((await post(ask(token,'new@example.invalid'))).status,200);
+});
+
+test('no false receipt, no deliveries after a failed transaction, duplicate payload blocked',async t=>{
+  const {db,calls,post,step,ask,get,proof,receipt}=harness(t);
+  const a=await proof();
+  assert.equal((await post(a)).status,200);
+  step(91);const b=await proof();
+  assert.equal((await post({...b,message:'  TEXTO   fictício  '})).status,409);
+  receipt({error:true,id:'not-a-receipt'});
+  assert.equal((await post({...b,title:'New subject'})).status,502);
+  assert.equal((await post({...b,title:'New subject'})).status,403);
+  receipt({});step(91);
+  assert.equal((await post(ask(await get()))).status,502);
+  db.local.exec('DROP TABLE contact_attempt');
+  const hits=calls.length;
+  assert.equal((await post(ask(await get()))).status,503);
+  assert.equal(calls.length,hits);
 });
