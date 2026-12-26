@@ -12,7 +12,10 @@ export async function provision(env) {
   const preview=env.VERCEL_ENV==='preview';
   if(env.VERCEL!=='1'||(!preview&&env.VERCEL_ENV!=='production'))return;
   if(env.VERCEL_GIT_REPO_OWNER?.toLowerCase()!=='peteerpt' ||
-     env.VERCEL_GIT_REPO_SLUG?.toLowerCase()!=='portfolio_pedro_oliveira')return;
+     env.VERCEL_GIT_REPO_SLUG?.toLowerCase()!=='portfolio_pedro_oliveira'){
+    if(!preview)throw Error('PO95: origem de produção não confirmada.');
+    return;
+  }
   if(preview&&env.VERCEL_GIT_COMMIT_REF!=='release/po95-v7-3')return;
   if(!preview&&!configured(env))throw Error('PO95: serviços de produção ainda não configurados.');
   let step='configuração',migration;
