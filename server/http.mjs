@@ -20,6 +20,10 @@ export function allowed(request, env) {
     if (origin !== url.origin) return false;
   }
   const site = request.headers.get('sec-fetch-site');
+  // Address-bar navigation has no initiating origin. Only allow reads, on the
+  // deployment host already checked above. A POST still requires its Origin.
+  if (site === 'none') return request.method === 'GET' && origin === null &&
+    request.headers.get('sec-fetch-mode') === 'navigate';
   return !site || site === 'same-origin';
 }
 

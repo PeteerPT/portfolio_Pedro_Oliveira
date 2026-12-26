@@ -10,7 +10,7 @@ const validScore = n => Number.isInteger(n) && n > 0 && n <= 3150 && n % 10 === 
 const validNick = s => typeof s === 'string' && /^[A-Za-zÀ-ÖØ-öø-ÿ0-9 _-]{0,16}$/.test(s);
 const validID = (s, width) => typeof s === 'string' && s.length === width && /^[a-f0-9]+$/.test(s);
 const fields = (entry, expected) => entry && typeof entry === 'object' && Object.keys(entry).sort().join(',') === expected;
-const fail = status => reply(status, {});
+const fail = status => reply(status, status === 503 ? {error:'ranking_unavailable'} : {});
 
 async function record(client, player, nick, score) {
   const now = Date.now(), bucket = Math.floor(now / 60000);

@@ -15,8 +15,8 @@
   "scripts/preflight.mjs": "270755f798b615366830be25543f897caa384af8f16be7e9bfbaf245af7fd770",
   "server/contact.mjs": "1c949bd68a9583f9fa6f07ba6ecff0c2b4adb004faa7ccbedebc1412ea83f2da",
   "server/db.mjs": "13a7648132d5e3089e5571cd473bd6ef48cb67b8b2f73b92594026ce4357a780",
-  "server/http.mjs": "77f65890e2a2e2289aa9f03daa99fa7e587ae726f705f9ce3eaa9d047eac8dc0",
-  "server/snake.mjs": "67b21734216009e7c63ebc5f9b9afdb05f6ff4fc5a24cc7785a617dfb69fce10",
+  "server/http.mjs": "d4724912d1ad122013ad64ad1a7f95f01189661d9774f343bbd2eea85e40cc5d",
+  "server/snake.mjs": "cbc9e6f2ef3c734ef404a03edb8bbefbdd682bfca9f4d7b0ff3eeed8152d8706",
   "site/MUSIC.txt": "6a4df4cabea8fde113037ae3935121f11517e5d95b055e01e695994865a81df9",
   "public/MUSIC.txt": "6a4df4cabea8fde113037ae3935121f11517e5d95b055e01e695994865a81df9",
   "site/arcade.css": "180048439a98cf3c224809b3832738ccec962002f4a6942a30cf5ea4f3741929",
@@ -233,6 +233,6 @@
   "public/update.css": "e875ff4ddb003d2b987917a88f6caf7618f59a4c71c60ed63e5322af8a351389",
   "site/v3.css": "238e54a19df389d05c6e2afad4dc45322cfca8eed8c24833671aad78fed17f11",
   "public/v3.css": "238e54a19df389d05c6e2afad4dc45322cfca8eed8c24833671aad78fed17f11",
-  "test/api.test.mjs": "8ef3edda6af766a595a372048905d7577372fea12c7dc7de3f8ad24188d83433",
+  "test/api.test.mjs": "20aeb18c0789928baf78f66f8ad190846bcfa897bcfac8efd4d4973520a67efb",
   "vercel.json": "851664fba5e1e6f45f76d00cd019697bf0bb45309cdc367f3fd4085b0f429430"
 }

@@ -74,6 +74,26 @@ test('Vercel web handlers, exact origins and configuration',async t=>{
   assert.equal((await contact(make('contacto',fields,{'x-vercel-forwarded-for':''}),env)).status,403);
 });
 
+test('typed URLs can read same-deployment status without permitting cross-site requests or writes',async ()=>{
+  const host='preview.example.invalid';
+  const ctx={VERCEL_ENV:'preview',VERCEL_URL:host};
+  const call=(endpoint,options={},body=null,domain=host)=>new Request('https://'+domain+'/api/'+endpoint,{
+    method:body?'POST':'GET',headers:{'sec-fetch-site':'none','sec-fetch-mode':'navigate',...options},
+    body:body?JSON.stringify(body):undefined
+  });
+  assert.deepEqual(await (await contact(call('contacto'),ctx)).json(),{enabled:false});
+  const rank=await snake(call('snake'),ctx);
+  assert.equal(rank.status,503);
+  assert.deepEqual(await rank.json(),{error:'ranking_unavailable'});
+  for(const headers of [{'sec-fetch-site':'cross-site'},{'sec-fetch-site':'same-site'},{'sec-fetch-mode':'cors'},{origin:'https://other.invalid'}]){
+    assert.equal((await contact(call('contacto',headers),ctx)).status,403);
+    assert.equal((await snake(call('snake',headers),ctx)).status,403);
+  }
+  assert.equal((await contact(call('contacto',{},null,'other.invalid'),ctx)).status,403);
+  assert.equal((await contact(call('contacto',{origin:'https://'+host},fields),ctx)).status,403);
+  assert.equal((await snake(call('snake',{},score),ctx)).status,403);
+});
+
 test('ranking for independent players, no IDs, no regressions, 3 second throttle',async t=>{
   const db=tempDB(t);
   const play=data=>snake(make('snake',data),env,()=>db);
