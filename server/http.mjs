@@ -6,7 +6,7 @@ export function reply(status, body, extra = {}) {
 
 // No wildcard origin, credentialed CORS, or origin derived from a Host header.
 // Only Vercel's own deployment/branch aliases are automatically trusted on previews.
-export function allowed(request, env) {
+export function originIssue(request, env) {
   const url = new URL(request.url);
   const allow = (env.PO95_ORIGINS || '').split(',').map(s => s.trim());
   if (env.VERCEL_ENV === 'preview') {
@@ -14,17 +14,26 @@ export function allowed(request, env) {
       if (host && /^[a-z0-9.-]+$/i.test(host)) allow.push('https://' + host);
     }
   }
-  if (url.protocol !== 'https:' || !allow.includes(url.origin)) return false;
+  if (env.VERCEL_ENV === 'production' && !env.PO95_ORIGINS) allow.push('https://www.portfolio-web.site');
+  if (url.protocol !== 'https:') return 'scheme';
+  if (!allow.includes(url.origin)) return 'host';
   const origin = request.headers.get('origin');
   if (request.method === 'POST' || origin !== null) {
-    if (origin !== url.origin) return false;
+    if (origin !== url.origin) return 'origin';
   }
   const site = request.headers.get('sec-fetch-site');
   // Address-bar navigation has no initiating origin. Only allow reads, on the
   // deployment host already checked above. A POST still requires its Origin.
-  if (site === 'none') return request.method === 'GET' && origin === null &&
-    request.headers.get('sec-fetch-mode') === 'navigate';
-  return !site || site === 'same-origin';
+  if (site === 'none' && request.method === 'GET' && origin === null &&
+    request.headers.get('sec-fetch-mode') === 'navigate') return null;
+  return !site || site === 'same-origin' ? null : 'context';
+}
+
+export function denied(request,env) {
+  const reason=originIssue(request,env);
+  if(!reason)return null;
+  const detail=request.method==='GET' && env.VERCEL_ENV==='preview' ? {reason} : {};
+  return reply(403,{sent:false,error:'forbidden',...detail});
 }
 
 export async function readJSON(request, max) {

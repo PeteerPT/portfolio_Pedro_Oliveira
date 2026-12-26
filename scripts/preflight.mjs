@@ -29,15 +29,22 @@ assert.equal(expected.size,0,'Ficheiros em falta. Execute primeiro npm run build
 let bytes=file('scripts/release.json').length;
 const scan=/(?:mailto:|tel:\+|(?:hotmail|gmail)\.com\b|libfile_|file_0000|-----BEGIN [\w ]*PRIVATE KEY|postgres(?:ql)?:\/\/[^/\s]+@|(?:re_|ghp_|github_pat_)[a-zA-Z0-9_]{24,})/i;
 for(const [n,sha] of Object.entries(inventory)){
-  assert(!/(?:^|\/)\.env|\.pdf$|\.pem$|\.sqlite|\.zip$|(?:^|\/)approved-cv\//i.test(n));
+  assert(!/(?:^|\/)\.env|\.pem$|\.sqlite|\.zip$|(?:^|\/)approved-cv\//i.test(n));
   const data=file(n);
+  if(n.endsWith('.pdf')){
+    assert(/^(?:site|public)\/cv\/(?:pt|en|fr|es)\.pdf$/.test(n));
+    assert(data.subarray(0,5).toString()==='%PDF-' && data.subarray(-1024).includes('%%EOF'));
+  }
   assert(createHash('sha256').update(data).digest('hex')===sha,'O conteúdo diverge da revisão PO95');
   if(!n.startsWith('public/'))bytes+=data.length;
   if(/^(site|public|server|api)\/.*\.(html|css|js|mjs|txt|svg)$/.test(n)){
     const text=data.toString('utf8');
     assert(!scan.test(text),'Verificar privacidade antes de prosseguir');
     if(n.startsWith('public/')&&n.endsWith('.html')&&!['public/index.html'].includes(n)){
-      assert(!/\.pdf\b/i.test(text)&&/class="cv-row".{1,260}linkedin\.com\/in\//s.test(text),'Verificar CV');
+      for(const lang of ['pt','en','fr','es']){
+        assert.equal(text.split('href="cv/'+lang+'.pdf"').length,3,'Abrir e transferir o currículo');
+        assert(text.includes('download="Pedro-Oliveira-'+lang.toUpperCase()+'.pdf"'));
+      }
     }
   }
 }
@@ -46,4 +53,4 @@ assert.equal(Object.keys(inventory).filter(n=>/^public\/track\d+\.mp3$/.test(n))
 const ignore=read('.vercelignore').split(/\r?\n/);
 for(const rule of ['public/','node_modules/','approved-cv/','*.pdf','.env*','.vercel/'])assert(ignore.includes(rule));
 assert.equal(JSON.parse(read('vercel.json')).outputDirectory,'public');
-console.log('PO95 verificada ·',bytes,'bytes de origem · 30 faixas · 8 páginas sem PDF · sem publicação');
+console.log('PO95 verificada ·',bytes,'bytes de origem · 30 faixas · 4 currículos em 8 páginas · sem publicação');

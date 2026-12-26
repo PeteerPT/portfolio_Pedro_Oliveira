@@ -18,7 +18,9 @@ function files(folder,base=folder){
 }
 const allowed=Object.keys(inventory).filter(n=>n.startsWith('site/')).map(n=>n.slice(5)).sort();
 if(!allowed.includes('index.html')||allowed.filter(n=>/^track\d+\.mp3$/.test(n)).length!==30)throw Error('Frontend incompleto.');
-if(allowed.some(n=>!/^(?:projetos\/)?[A-Za-z0-9_-]+\.(?:js|html|css|mp3|webp|svg|png|txt)$/.test(n)))throw Error('Verifique o inventário.');
+const resume=n=>/^cv\/(?:pt|en|fr|es)\.pdf$/.test(n);
+if(allowed.filter(resume).length!==4)throw Error('Currículos incompletos.');
+if(allowed.some(n=>!resume(n)&&!/^(?:projetos\/)?[A-Za-z0-9_-]+\.(?:js|html|css|mp3|webp|svg|png|txt)$/.test(n)))throw Error('Verifique o inventário.');
 if(JSON.stringify(files(site).sort())!==JSON.stringify(allowed))throw Error('Origem diferente do inventário.');
 if(files(out).some(n=>!allowed.includes(n)))throw Error('Use uma pasta de saída limpa.');
 for(const name of allowed){

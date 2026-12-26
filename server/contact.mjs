@@ -1,7 +1,7 @@
 import { createHmac } from 'node:crypto';
 import { isIP } from 'node:net';
 import { database, dbReady, transaction } from './db.mjs';
-import { allowed, readJSON, reply } from './http.mjs';
+import { denied, readJSON, reply } from './http.mjs';
 
 const MAX_BYTES = 16384;
 const LIMITS = { name: 80, email: 200, company: 100, title: 120, message: 3000, website: 0 };
@@ -113,7 +113,8 @@ export async function contact(request, env, dbFactory = database, send = fetch) 
   const url = new URL(request.url);
   if (url.pathname !== '/api/contacto' || url.search) return result(404,'not_found');
   if (!['GET','POST'].includes(request.method)) return result(405,'method',{Allow:'GET, POST'});
-  if (!allowed(request,env)) return result(403,'forbidden');
+  const denial=denied(request,env);
+  if (denial) return denial;
   // Only trust the header added by the Vercel proxy. No IP or message body is logged.
   const ip = request.headers.get('x-vercel-forwarded-for');
   if (request.method === 'GET') return reply(200,{enabled:await ready(env,dbFactory,ip)});

@@ -26,5 +26,3 @@
 #curriculo .cv-row img{width:28px;height:30px}
 #office-book .cv-row .document{display:flex;align-items:center;gap:8px;min-height:44px;flex:1;text-decoration:none}
 #office-book .cv-row .document img{width:26px;height:30px}
-
-#curriculo .cv-row,#office-book .ob-reading .cv-row{display:block;padding:12px}#curriculo .cv-row p,#office-book .cv-row p{margin:0 0 8px;line-height:1.55}#curriculo .cv-row .document,#office-book .cv-row .document{display:flex;text-decoration:underline;width:fit-content}

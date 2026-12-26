@@ -13,3 +13,8 @@ node_modules/
 backup*/
 exports/
 approved-cv/
+
+!site/cv/pt.pdf
+!site/cv/en.pdf
+!site/cv/fr.pdf
+!site/cv/es.pdf

@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { database, transaction } from './db.mjs';
-import { allowed, readJSON, reply } from './http.mjs';
+import { denied, readJSON, reply } from './http.mjs';
 
 const lock = 95031;
 const ranking = 'SELECT nick, score FROM po95.snake_best ORDER BY score DESC, updated ASC, player ASC LIMIT 10';
@@ -30,7 +30,8 @@ export async function snake(req, env, dbFactory = database) {
   const url = new URL(req.url);
   if (url.pathname !== '/api/snake' || url.search) return fail(400);
   if (!['GET','POST'].includes(req.method)) return fail(405);
-  if (!allowed(req,env)) return fail(403);
+  const denial=denied(req,env);
+  if (denial) return denial;
   try {
     if (req.method === 'GET') return reply(200,{scores:(await dbFactory(env).query(ranking)).rows});
     const { status, data } = await readJSON(req,512);

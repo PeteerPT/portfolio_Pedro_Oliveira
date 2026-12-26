@@ -15,3 +15,8 @@ backup*/
 exports/
 test/
 README.md
+
+!site/cv/pt.pdf
+!site/cv/en.pdf
+!site/cv/fr.pdf
+!site/cv/es.pdf
