@@ -1,0 +1,47 @@
+#jogos nav a img{width:34px;height:34px}
+#music .radio{scrollbar-gutter:stable}
+#music .radio .player{position:relative;isolation:isolate;overflow:hidden}
+.disc-meter{display:flex;align-items:end;gap:3px;height:48px;position:absolute;right:13px;bottom:15px;opacity:.28;z-index:-1}
+.disc-meter i{display:block;width:4px;background:#a0ffdd;height:16%;transform-origin:bottom}
+.playing .disc-meter i{height:var(--v);animation:levels var(--d) ease-in-out infinite alternate-reverse}
+@keyframes levels{from{transform:scaleY(.21)}to{transform:scaleY(1)}}
+#music .album{min-height:180px;flex:1 0 223px;overflow:auto;scrollbar-width:thin}
+#music .album button{padding-block:6px;flex:1 0 36px}
+#music .album button time{font:14px Consolas,monospace}
+#music .volume button{font-size:14px;line-height:1;flex:0 0 46px;min-height:32px}
+#music .volume button svg{height:18px}
+#music #deckMute[aria-pressed=false] .mute,#music #deckMute[aria-pressed=true] .waves{display:none}
+#music .radio .player-buttons{gap:6px}
+#music .radio .player-buttons button{padding-inline:6px}
+#music .radio .player-buttons #stopDeck{flex:.85}
+@media(prefers-reduced-motion:reduce){.playing .disc-meter i{animation:none}}
+@media(max-width:410px){#music .radio .player-buttons button{font-size:14px}#music .radio .player-buttons #play{flex:2.1}#music .radio .player-buttons #stopDeck{flex:.77}#music .album button{min-height:40px}}
+
+#bios .post-top>div:first-child{min-height:2.9em}
+.processor,#bios .post-top b{display:inline-block;min-height:1em;vertical-align:baseline}
+#bios .devices>span{animation:none}
+#bios .devices>span:first-child em{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) #bios:not(.hold) .devices>span:nth-child(n+2),html:not(.still) #bios:not(.hold) .devices>span:first-child em{animation:checkIn .09s 1.17s both}
+ html:not(.still) #bios:not(.hold) .devices>span:nth-child(2){animation-delay:1.28s}
+ html:not(.still) #bios:not(.hold) .devices>span:nth-child(3){animation-delay:1.46s}
+ html:not(.still) #bios:not(.hold) .devices>span:nth-child(4){animation-delay:1.61s}
+}
+@keyframes checkIn{from{opacity:0;transform:translateX(-4px)}to{opacity:1;transform:none}}
+#login .login-line span{animation:none;width:auto;min-height:1.3em}
+
+.typing:after{content:'▌';color:currentColor;opacity:.72;font-size:.86em}
+#gag #gagtext p:last-child.typing:after{animation:none}
+.goodnight{display:none}
+#gag.signing-out{background:#087e82}
+.signing-out #gagtext{display:none}
+.signing-out .goodnight{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:14px;max-width:466px;margin:6vh auto;padding:24px;color:#0b1539;font:17px/1.35 Tahoma,sans-serif;background:silver;box-shadow:inset 2px 2px white,inset -2px -2px black,2px 2px #03194355}
+.goodnight img{width:50px}
+.goodnight div{grid-column:span 2;background:#efefef;box-shadow:inset 1px 1px #232329,1px 1px white;padding:2px}
+.goodnight i{display:block;height:16px;background:repeating-linear-gradient(90deg,navy 0 16px,transparent 16px 18px);animation:closing 1.3s linear both}
+@keyframes closing{from{width:0}to{width:100%}}
+#paint #instrument{min-width:0;max-width:46%}
+#paint:has(option[value=pick]:checked) canvas{cursor:crosshair}
+#paint:has(option[value=fill]:checked) canvas{cursor:cell}
+@media(max-width:480px){#paint .brushes{gap:4px}#sizeOutput{font-size:13px;white-space:nowrap}#bios .chip{margin-right:0}#bios .post-top{gap:6px}#phaseMixer{border:0}}
+@media(max-height:500px){.signing-out .goodnight{padding:10px;margin:8px auto}}

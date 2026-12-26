@@ -1,0 +1,18 @@
+#software .projectPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:12px}
+#software .sample{display:flex;flex-direction:column;min-width:0;background:#f1f3f1;border:1px solid #c1ccca;box-shadow:1px 1px #8c9393,inset 1px 1px white;padding:6px;gap:7px}
+#software .sample a{display:block;color:#062889;text-decoration:none}
+#software .sample a:hover strong{text-decoration:underline}
+#software .sample a:focus-visible{outline-offset:1px}
+#software .sample img{display:block;width:100%;height:auto;border:1px solid #9fa8ab}
+#software .sample strong{display:block;margin:10px 6px 0;font-size:16px;line-height:1.26}
+#software .sample p{font-size:14px;line-height:1.42;margin:0 6px 7px}
+#software .sample small{display:block;margin:auto 6px 4px;color:#425c5e;font-size:13px;font-weight:bold}
+#software .subhead{margin:24px 0 12px;border-top:1px dotted #798c92;padding-top:16px}
+#software .links{margin-bottom:14px}
+#portfolio .tabs a{min-width:0}
+#portfolio .quick a{min-width:0}
+#portfolio #formacao dl{grid-template-columns:max-content auto;gap:8px 18px}
+@container(max-width:540px){#software .projectPair{grid-template-columns:1fr}#software .sample p{font-size:15px}}
+@container (max-width:415px){#portfolio .quick a{font-size:13px;gap:4px;padding-inline:3px}}
+@container (max-width:345px){#portfolio .quick img{display:none}#portfolio .quick a{font-size:12px}}
+@media(min-width:800px) and (min-height:550px){#portfolio .tabs a{font-size:13.6px;gap:7px}}

@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>DOS</title>
+
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#050914;color:#fff}
+body{display:flex;flex-direction:column;font:15px/1.35 Tahoma,Arial,sans-serif}
+#screen{position:relative;flex:1;min-height:0}
+#dos{width:100%;height:100%;overflow:hidden}
+#dos canvas{image-rendering:pixelated}
+#state{position:absolute;inset:0;z-index:10;display:grid;align-content:center;justify-items:center;gap:12px;background:#071528;padding:10px;text-align:center;overflow:auto}
+#state span{color:#92edce;font:bold 16px Consolas,monospace}
+[hidden]{display:none!important}
+#controls{flex:none;padding:3px;background:#bfbfbf;display:none}
+#pad,#letters{display:grid;gap:2px;grid-template-columns:repeat(10,minmax(0,1fr))}
+#letters{margin-top:3px}
+#controls button{font:600 14px/1 Tahoma,Arial,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;text-align:center;min-height:36px;padding:1px;color:#0b0b35;background:#d0d0d0;box-shadow:inset 1px 1px #fff,inset -1px -1px #141414,inset -2px -2px #747474;border:0}
+#controls button:active,#controls [aria-expanded=true]{background:navy;color:#fff;box-shadow:inset 1px 1px #080828}
+#controls button:focus-visible{outline:2px solid orange;outline-offset:-3px}
+#controls .arrow{font-size:20px}
+@media (pointer:coarse),(max-width:480px){#controls{display:block}}
+@media (max-width:365px){#controls button{font-size:11px}}
+@media (max-height:300px){#controls button{min-height:28px}}
+#pointer{font:13px Tahoma,Arial,sans-serif;color:#142332;display:flex;align-items:center;gap:4px;padding:3px 4px;background:#c5c6c5}
+#pointer button{min-height:28px;padding:3px 7px;font:inherit;font-weight:bold;cursor:pointer;background:#d8d9d8;color:#00004b;box-shadow:inset 1px 1px white,inset -1px -1px #111,inset -2px -2px #898989;border:0}
+#pointer button[aria-pressed=true]{color:white;background:#004451;box-shadow:inset 1px 1px black,inset -1px -1px #fff}
+#pointer button:disabled{color:#353535;background:#bbb}
+#pointer button[aria-pressed=true]:disabled{color:white;background:#004451}
+#pointer button:focus-visible,#pointer input:focus-visible{outline:2px solid #064776}
+#pointer label{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+#pointer input{accent-color:#000080;width:clamp(58px,19vw,145px);min-width:38px;min-height:25px;margin:0}
+#pointer output{min-width:4ch;font:bold 13px Consolas,monospace}
+#screen{touch-action:none}
+#surface{position:absolute;inset:0;touch-action:none;cursor:crosshair;outline:none;user-select:none;-webkit-touch-callout:none;z-index:2}
+#surface:focus-visible{outline:2px dotted #ffd93f;outline-offset:-3px}
+#surface[data-mode=drag]{cursor:grab}
+#surface[data-mode=drag]:active{cursor:grabbing}
+#surface[data-mode=pending]{cursor:progress}
+#surface[data-mode=hover][data-edge]::after{content:'';position:absolute;top:44%;height:12%;width:4px;background:#ffe875;pointer-events:none;box-shadow:0 0 0 1px #14141a}
+#surface[data-edge=left]::after{left:2px}
+#surface[data-edge=right]::after{right:2px}
+#pointer{flex-wrap:wrap}
+#pointer #hint{background:#fff5cb;color:#322a05;line-height:1.25;padding:4px 6px;flex:auto;text-align:center}
+@media(max-width:680px){#pointer #hint{order:1;flex-basis:100%;padding:2px 4px;font-size:12px}}
+@media(pointer:coarse){#pointer button,#pointer input{min-height:36px}}
+@media(max-width:525px){#pointer label span{position:absolute;width:1px;height:1px;overflow:hidden}}
+@media(max-width:365px){#pointer,#pointer button{font-size:12px}#pointer button{padding-inline:4px}#pointer output{font-size:11px}}
+@media(max-width:260px){#pointer{flex-wrap:wrap}}
+@media(max-height:250px){#controls{max-height:48vh;overflow:auto}}
+</style>
+</head>
+<body>
+<div id="pointer" hidden><button type="button" id="lock"></button><button type="button" id="free"></button><button type="button" id="drag"></button><span id="hint" hidden></span><label><span></span><input id="sense" type="range" min="25" max="200" step="5" value="100"></label><output for="sense">100%</output></div>
+<div id="screen">
+  <div id="dos" tabindex="0" aria-label="DOS"></div>
+  <div id="surface" tabindex="0" hidden></div>
+  <div id="state" role="status"><span>DOS</span><div id="status">…</div></div>
+</div>
+<div id="controls" hidden>
+  <div id="pad" role="group" aria-label="DOS"></div>
+  <div id="letters" hidden role="group" aria-label="ABC"></div>
+</div>
+<script>
+'use strict';
+(() => {
+  const base=null; // Supply an authorised distribution before enabling this adapter.
+  const name=location.hash.slice(1);
+  const el=id=>document.getElementById(id);
+  const lang=new URLSearchParams(location.search).get('l')||'pt';
+  document.documentElement.lang=['pt','en','fr','es'].includes(lang)?lang:'pt';
+  const t=(pt,en,fr,es)=>({pt,en,fr,es})[lang]||pt;
+  el('pad').setAttribute('aria-label',t('Teclas de controlo','Controls','Commandes','Controles'));
+  el('letters').setAttribute('aria-label',t('Teclado','Keyboard','Clavier','Teclado'));
+  const keys=new Map();
+  let player,ci,audio=false,failed=false,paused=false,stopped=false;
+  let resize,input;
+  const tell=(po95,value)=>{if(window.parent!==window)window.parent.postMessage({po95,value},'*')};
+  function show(text){
+    el('status').textContent=text;
+    el('state').hidden=!text;
+  }
+  function stop(){
+    if(stopped)return;
+    stopped=true;
+    clearTimeout(watchdog);
+    resize?.disconnect();
+    releaseAll();unlock();
+    try{player?.stop()?.catch(()=>{})}catch{}
+  }
+  function fail(){
+    if(failed||stopped)return;
+    failed=true;
+    stop();
+    el('controls').hidden=true;
+    show(t('Falha ao carregar o leitor.','Could not load the player.','Échec du chargement du lecteur.','No se pudo cargar el reproductor.'));
+    tell('error');
+  }
+  const watchdog=setTimeout(fail,45000);
+  function release(pointer){
+    if(!keys.has(pointer))return;
+    const key=keys.get(pointer);
+    const delay=Math.max(0,65-(performance.now()-key.time));
+    if(delay>0&&!paused&&!stopped)setTimeout(()=>{if(!stopped&&![...keys.values()].some(k=>k.code===key.code))ci?.sendKeyEvent(key.code,false)},delay);
+    else ci?.sendKeyEvent(key.code,false);
+    keys.delete(pointer);
+  }
+  function releaseAll(){for(const pointer of keys.keys())release(pointer);input?.reset()}
+  function sync(){
+    if(!ci||stopped)return;
+    if(document.hidden||paused){
+      releaseAll();unlock();
+      ci.pause();ci.mute();
+      show(t('Em pausa','Paused','En pause','En pausa'));
+    }else{
+      ci.resume();if(audio)ci.unmute();else ci.mute();
+      show('');
+    }
+  }
+  window.addEventListener('message',e=>{
+    if(e.source!==window.parent||!e.data||stopped)return;
+    const event=e.data.po95;
+    if(event==='stop'){stop();return}
+    if(event==='focus'){if(!paused&&!document.hidden)input?.focus();return}
+    if(event==='hostlock'||event==='hostmove'||event==='hostfire'){
+      if(window.parent!==window)input?.host(e.data);
+      return;
+    }
+    if(event!=='pause'&&event!=='resume')return;
+    audio=e.data.audio===true;paused=event==='pause';
+    if(event==='resume')input?.sensitivity(e.data.sensitivity);
+    sync();
+  });
+  window.addEventListener('blur',()=>{releaseAll();unlock()});
+  window.addEventListener('pagehide',stop,{once:true});
+  // Follow the player's own visibility listener before applying the desktop state.
+  document.addEventListener('visibilitychange',()=>setTimeout(sync,0));
+  function key(group,label,code,description){
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.setAttribute('aria-label',description||label);
+    if(code>=262&&code<=265)button.className='arrow';
+    button.onpointerdown=e=>{
+      if(!ci||paused||stopped)return;
+      e.preventDefault();
+      button.setPointerCapture(e.pointerId);
+      keys.set(e.pointerId,{code,time:performance.now()});
+      ci.sendKeyEvent(code,true);
+    };
+    button.onpointerup=button.onpointercancel=button.onlostpointercapture=e=>release(e.pointerId);
+    button.onclick=e=>{if(e.detail===0&&ci&&!paused&&!stopped)ci.simulateKeyPress(code)};
+    el(group).append(button);
+  }
+  function unlock(){
+    if(document.pointerLockElement)document.exitPointerLock();
+  }
+  // One owner for movement, clicks and capture. The DOS layer underneath
+  // would otherwise ask for pointer lock again on every fallback click.
+  function setupPointer(){
+    const area=el('surface'),lock=el('lock'),drag=el('drag'),slider=el('sense');
+    const fine=matchMedia('(any-pointer:fine)').matches;
+    const touch=matchMedia('(any-pointer:coarse)').matches;
+    const coarse=matchMedia('(pointer:coarse)').matches&&!fine;
+    const free=el('free'),hint=el('hint');
+    free.textContent=t('Sem arrastar','Free look','Sans glisser','Sin arrastrar');
+    hint.textContent=t('Move o rato para virar · Esc para sair','Move to turn · Esc to leave','Bouge pour tourner · Échap pour sortir','Mueve para girar · Esc para salir');
+    const available=typeof area.requestPointerLock==='function';
+    const caption=t('Capturar rato','Capture mouse','Capturer la souris','Capturar ratón');
+    const retry=t('Tentar captura','Retry capture','Réessayer','Reintentar');
+    const release=t('Esc para libertar','Esc to release','Échap pour libérer','Esc para liberar');
+    const dragName=t('Arrastar','Drag','Glisser','Arrastrar');
+    const focus=()=>area.focus({preventScroll:true});
+    const playable=()=>!paused&&!stopped&&!document.hidden;
+    const locked=()=>document.pointerLockElement===area;
+    let mode,denied=false,attempt=0,timeout,gesture=null,hold,shot,firing=false;
+    let hostLocked=false,lockWasHidden=false;
+    const downKeys=new Set();
+    let hoverX=null,edgeSpeed=0,edgeFrame=0,lastTick=0,fireStart=0;
+    function stopHover(){
+      hoverX=null;edgeSpeed=0;
+      cancelAnimationFrame(edgeFrame);edgeFrame=0;
+      delete area.dataset.edge;
+    }
+    function edgeTurn(now){
+      edgeFrame=0;
+      if(mode!=='hover'||!playable()||!edgeSpeed||document.activeElement!==area){
+        stopHover();return;
+      }
+      sendX(edgeSpeed*Math.min(42,Math.max(0,now-lastTick))/1000);
+      lastTick=now;edgeFrame=requestAnimationFrame(edgeTurn);
+    }
+    // When native lock is denied the pointer still moves freely. Convert
+    // motion into a turn, then continue at the edge until the user returns
+    // towards the centre or leaves the game. No button needs to be held.
+    function freeMove(e){
+      if(mode!=='hover'||e.pointerType!=='mouse'||!playable()||document.activeElement!==area)return;
+      const dx=hoverX===null?0:e.clientX-hoverX;
+      hoverX=e.clientX;
+      if(dx)sendX(dx);
+      const box=area.getBoundingClientRect();
+      if(!box.width)return;
+      const x=2*(e.clientX-box.left)/box.width-1;
+      const amount=Math.max(0,Math.min(1,(Math.abs(x)-.77)/.23));
+      edgeSpeed=Math.sign(x)*amount*amount*330;
+      if(!edgeSpeed){
+        delete area.dataset.edge;cancelAnimationFrame(edgeFrame);edgeFrame=0;
+      }else{
+        area.dataset.edge=x<0?'left':'right';
+        if(!edgeFrame){
+          lastTick=performance.now();edgeFrame=requestAnimationFrame(edgeTurn);
+        }
+      }
+    }
+    function display(next){
+      mode=next;
+      area.dataset.mode=next;
+      lock.textContent=next==='locked'?release:next==='pending'?'…':denied?retry:caption;
+      lock.disabled=!available||next==='pending';
+      lock.setAttribute('aria-pressed',String(next==='locked'));
+      drag.setAttribute('aria-pressed',String(next==='drag'));
+      free.setAttribute('aria-pressed',String(next==='hover'));
+      hint.hidden=next!=='hover';
+      tell('pointer',next==='hover'&&denied?'fallback':next);
+    }
+    function fire(on){
+      clearTimeout(shot);
+      if(firing!==on){
+        firing=on;
+        if(on)fireStart=performance.now();
+        ci.sendMouseButton(0,on);
+      }
+    }
+    function endFire(){
+      if(!firing)return;
+      clearTimeout(shot);
+      shot=setTimeout(()=>fire(false),Math.max(0,85-(performance.now()-fireStart)));
+    }
+    function releaseGesture(){
+      clearTimeout(hold);
+      const old=gesture;
+      gesture=null;
+      if(old&&area.hasPointerCapture(old.id))area.releasePointerCapture(old.id);
+    }
+    function reset(quiet=false){
+      stopHover();releaseGesture();
+      fire(false);
+      for(const key of downKeys)ci.sendKeyEvent(key,false);
+      downKeys.clear();
+      if(hostLocked||mode==='pending'||mode==='hover'){
+        if(hostLocked){
+          hostLocked=false;lock.hidden=lockWasHidden;
+          if(!quiet)tell('hostrelease');
+        }
+        attempt++;clearTimeout(timeout);
+        if(!quiet)display('ready');
+      }
+    }
+    function select(next,blocked=false){
+      attempt++;clearTimeout(timeout);reset();
+      denied=blocked;
+      display(next);
+      unlock();
+      if(playable())focus();
+    }
+    function capture(){
+      if(!playable()||mode==='pending')return;
+      if(hostLocked){reset();return}
+      if(locked()){unlock();return}
+      if(!available){select('hover',true);return}
+      reset();focus();
+      const seq=++attempt;
+      display('pending');
+      const fail=()=>{
+        if(seq===attempt&&mode==='pending'&&!locked())select('hover',true);
+      };
+      timeout=setTimeout(fail,2300);
+      try{area.requestPointerLock()?.catch(fail)}catch{fail()}
+    }
+    lock.onclick=()=>{requestedDrag=false;capture()};
+    free.onclick=()=>{requestedDrag=false;select(mode==='hover'?'ready':'hover',denied)};
+    let requestedDrag=false;
+    drag.onclick=()=>{requestedDrag=true;select('drag')};
+    document.addEventListener('pointerlockerror',()=>{
+      if(mode==='pending'&&!locked())select('hover',true);
+    });
+    document.addEventListener('pointerlockchange',()=>{
+      clearTimeout(timeout);
+      if(locked()){
+        if(mode!=='pending'||!playable()){unlock();return}
+        denied=false;
+        display('locked');focus();
+      }else if(mode==='locked'&&!hostLocked){
+        releaseAll();
+        display('ready');
+      }
+    });
+    const sendX=dx=>{
+      if(!dx||!playable())return;
+      // DOOM maps vertical mouse motion to walking. Keep turns horizontal.
+      ci.sendMouseRelativeMotion(dx*Number(slider.value)/100,0);
+    };
+    // The parent only confirms its own browser lock. Keep keyboard focus here
+    // and use the same sensitivity and mouse-button timing as direct capture.
+    function host(data){
+      if(data.po95==='hostlock'){
+        if(data.on===false&&hostLocked){reset(true);display('ready');return}
+        if(data.on!==true||!playable()||locked()||hostLocked)return;
+        reset(true);
+        lockWasHidden=lock.hidden;lock.hidden=false;
+        hostLocked=true;display('locked');focus();
+        return;
+      }
+      if(!hostLocked||!playable())return;
+      if(data.po95==='hostmove'&&Number.isFinite(data.dx))sendX(data.dx);
+      if(data.po95==='hostfire'&&typeof data.on==='boolean'){
+        if(data.on)fire(true);else endFire();
+      }
+    }
+    area.oncontextmenu=e=>e.preventDefault();
+    area.addEventListener('mousemove',e=>{if(locked())sendX(e.movementX)});
+    area.addEventListener('mousedown',e=>{
+      if(locked()&&e.button===0&&playable())fire(true);
+    });
+    area.addEventListener('mouseup',e=>{if(locked()&&e.button===0)endFire()});
+    area.addEventListener('blur',()=>{
+      if(hostLocked)reset();
+      if(mode==='hover'){stopHover();fire(false)}
+    });
+    area.onpointerleave=()=>{
+      if(mode==='hover'){stopHover();endFire()}
+    };
+    area.onpointerenter=e=>{
+      if(mode==='hover'&&e.pointerType==='mouse')hoverX=e.clientX;
+    };
+    area.onpointerdown=e=>{
+      if(e.button!==0||locked()||hostLocked||!playable()||gesture)return;
+      e.preventDefault();focus();
+      if(mode==='pending')return;
+      // A tablet may gain a physical mouse after it opened the game.
+      if(e.pointerType==='mouse'){
+        free.hidden=false;lock.hidden=!available;
+        if(mode==='drag'&&!requestedDrag)display('ready');
+      }else if(mode!=='drag'){
+        drag.hidden=false;select('drag');
+      }
+      if(mode==='hover'){hoverX=e.clientX;fire(true);return}
+      if(mode!=='drag'){
+        if(denied)select('hover',true);else capture();
+        if(mode==='hover')hoverX=e.clientX;
+        return;
+      }
+      area.setPointerCapture(e.pointerId);
+      gesture={id:e.pointerId,x:e.clientX,turning:false};
+      hold=setTimeout(()=>{if(gesture&&!gesture.turning&&playable())fire(true)},260);
+    };
+    area.onpointermove=e=>{
+      if(mode==='hover'){freeMove(e);return}
+      if(e.pointerId!==gesture?.id)return;
+      const dx=e.clientX-gesture.x;
+      if(!gesture.turning&&Math.abs(dx)<4)return;
+      clearTimeout(hold);
+      gesture.turning=true;
+      gesture.x=e.clientX;
+      sendX(dx);
+    };
+    area.onpointerup=area.onpointercancel=area.onlostpointercapture=e=>{
+      if(mode==='hover'){
+        if(e.type==='pointerup'&&e.button===0)endFire();
+        if(e.type==='pointercancel'){stopHover();fire(false)}
+        return;
+      }
+      if(e.pointerId!==gesture?.id)return;
+      const tap=e.type==='pointerup'&&!gesture.turning&&!firing&&playable();
+      releaseGesture();
+      fire(tap);
+      if(tap)shot=setTimeout(()=>fire(false),90);
+    };
+    // js-dos handles ordinary keys. Remember movement keys so that changing
+    // windows mid-stride never leaves a pressed key in the emulator.
+    const keycode={ArrowLeft:263,ArrowRight:262,ArrowUp:265,ArrowDown:264,ControlLeft:341,ControlRight:345,AltLeft:342,AltRight:346,ShiftLeft:340,ShiftRight:344,Space:32,Enter:257};
+    document.addEventListener('keydown',e=>{
+      if(e.key==='Escape'&&(locked()||hostLocked||mode==='pending'||mode==='hover')){
+        e.stopImmediatePropagation();reset();unlock();return;
+      }
+      if(e.target.closest('button,input')||!playable()||e.key==='Tab'){
+        e.stopPropagation();return;
+      }
+      if(keycode[e.code])downKeys.add(keycode[e.code]);
+    },true);
+    document.addEventListener('keyup',e=>{
+      if(keycode[e.code])downKeys.delete(keycode[e.code]);
+    },true);
+    function sensitivity(value){
+      if(!Number.isFinite(value)||value<25||value>200)return;
+      slider.value=String(value);
+      el('pointer').querySelector('output').textContent=slider.value+'%';
+    }
+    el('pointer').querySelector('label span').textContent=t('Sensibilidade','Sensitivity','Sensibilité','Sensibilidad');
+    slider.onchange=()=>{if(mode==='hover'&&playable())focus()};
+    slider.oninput=()=>{
+      sensitivity(Number(slider.value));
+      tell('sensitivity',Number(slider.value));
+    };
+    el('pointer').hidden=area.hidden=false;
+    area.setAttribute('aria-label',t('DOOM. Clica e move o rato para virar. Ctrl dispara. Esc liberta o rato.','DOOM. Click and move to turn. Ctrl fires. Esc releases the mouse.','DOOM. Clique et bouge pour tourner. Ctrl pour tirer. Échap libère la souris.','DOOM. Haz clic y mueve para girar. Ctrl para disparar. Esc libera el ratón.'));
+    drag.textContent=dragName;
+    lock.hidden=!available||coarse;
+    free.hidden=coarse;
+    drag.hidden=!touch&&!coarse;
+    display(coarse?'drag':'ready');
+    return {reset,focus,sensitivity,host};
+  }
+// Translate taps on the actual displayed canvas, excluding its black bars.
+  // DOS games can miss a click whose down and up land in one render tick.
+  function setupTouch(){
+    const area=player.layers.mouseOverlay;
+    let pointer=null,downAt=0,timer;
+    function move(e){
+      const canvas=el('dos').querySelector('canvas'),box=canvas?.getBoundingClientRect();
+      if(!box?.width||!box?.height)return;
+      const clamp=x=>Math.max(0,Math.min(x,1));
+      // The 640 × 480 Trail player puts the emulated cursor 40 DOS lines
+      // below a direct tap. Calibrate only touch events in that video mode.
+      const offset=name==='trail'&&ci.width()===640&&ci.height()===480?40/480:0;
+      ci.sendMouseMotion(clamp((e.clientX-box.left)/box.width),clamp((e.clientY-box.top)/box.height-offset));
+    }
+    function finish(){
+      clearTimeout(timer);
+      if(!stopped)ci.sendMouseButton(0,false);
+      pointer=null;
+    }
+    for(const kind of ['touchstart','touchend','touchmove','touchcancel']){
+      el('dos').addEventListener(kind,e=>{
+        if(e.target!==area)return;
+        if(e.cancelable)e.preventDefault();
+        e.stopPropagation();
+      },{capture:true,passive:false});
+    }
+    for(const kind of ['pointerdown','pointermove','pointerup','pointercancel']){
+      el('dos').addEventListener(kind,e=>{
+        if(e.target!==area||e.pointerType!=='touch'||!e.isPrimary||stopped||paused)return;
+        e.preventDefault();e.stopPropagation();
+        if(kind==='pointerdown'){
+          if(pointer!==null)finish();
+          el('dos').focus({preventScroll:true});
+          pointer=e.pointerId;
+          area.setPointerCapture(pointer);
+          move(e);downAt=performance.now();ci.sendMouseButton(0,true);
+        }else if(pointer===e.pointerId){
+          if(kind==='pointermove')move(e);
+          else timer=setTimeout(finish,Math.max(0,100-(performance.now()-downAt)));
+        }
+      },true);
+    }
+    window.addEventListener('blur',()=>{if(pointer!==null)finish()});
+  }
+
+  function controls(){
+    for(const args of [['←',263,t('Esquerda','Left','Gauche','Izquierda')],['↑',265,t('Cima','Up','Haut','Arriba')],['↓',264,t('Baixo','Down','Bas','Abajo')],['→',262,t('Direita','Right','Droite','Derecha')],
+        ['Ctrl',341],['␣',32,t('Espaço','Space','Espace','Espacio')],['Esc',256],['↵',257,t('Enter','Enter','Entrée','Intro')]])key('pad',...args);
+    const toggle=document.createElement('button');
+    toggle.type='button';toggle.textContent='ABC / 123';toggle.style.gridColumn='span 2';
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','letters');
+    toggle.onclick=()=>{
+      releaseAll();
+      el('letters').hidden=!el('letters').hidden;
+      toggle.setAttribute('aria-expanded',String(!el('letters').hidden));
+      window.dispatchEvent(new Event('resize'));
+    };
+    el('pad').append(toggle);
+    for(const c of '1234567890QWERTYUIOPASDFGHJKL')key('letters',c,c.charCodeAt(0));
+    key('letters','⌫',259,t('Apagar','Backspace','Effacer','Borrar'));
+    key('letters','⇧',340,'Shift');
+    for(const c of 'ZXCVBNM')key('letters',c,c.charCodeAt(0));
+    key('letters','.',46);key('letters','Tab',258);
+    el('controls').hidden=false;
+  }
+  // v7's legacy resize sensor embeds about:blank. Opaque-origin frames cannot
+  // inspect that document. Measure our own player box with the platform API.
+  function observeSize(root){
+    root.addEventListener('load',event=>{
+      const sensor=event.target;
+      if(sensor.parentElement!==root||!sensor.matches('object[data="about:blank"][aria-hidden="true"]'))return;
+      sensor.onload=null;
+      sensor.remove();
+    },true);
+    function measure(){
+      const layers=player?.layers;
+      if(!layers||!root.clientWidth||!root.clientHeight||!Array.isArray(layers.onResize))return;
+      layers.width=root.clientWidth;
+      layers.height=root.clientHeight;
+      for(const listener of layers.onResize)listener(layers.width,layers.height);
+    }
+    if(window.ResizeObserver){
+      resize=new ResizeObserver(measure);
+      resize.observe(root);
+    }else window.addEventListener('resize',measure);
+  }
+  async function run(){
+    if(stopped)return;
+    try{
+      window.emulators.pathPrefix=base+'js-dos/';
+      observeSize(el('dos'));
+      // v7's direct backend keeps the remote player independent of same-origin workers.
+      player=window.Dos(el('dos'),{
+        style:'none',noFullscreen:true,noSideBar:true,noSocialLinks:true,
+        emulatorFunction:'dosboxDirect'
+      });
+      show(t('A iniciar o jogo…','Starting the game…','Démarrage du jeu…','Iniciando el juego…'));
+      ci=await player.run(base+name+'.jsdos');
+      if(stopped){ci.exit();return}
+      // A point-and-click game must receive absolute coordinates, including on touch.
+      await player.setAutolock(name==='doom');
+      if(name==='doom')input=setupPointer();else setupTouch();
+      clearTimeout(watchdog);
+      controls();
+      sync();
+      window.dispatchEvent(new Event('resize'));
+      tell('ready');
+    }catch{fail()}
+  }
+  if(!base || !['doom','trail','scrabble'].includes(name)){fail();return}
+  const script=document.createElement('script');
+  script.src=base+'js-dos/js-dos.js';
+  script.onload=run;
+  script.onerror=fail;
+  document.head.append(script);
+})();
+</script>
+</body>
+</html>

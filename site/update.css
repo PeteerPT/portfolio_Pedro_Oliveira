@@ -1,0 +1,30 @@
+#locales{position:fixed;inset:auto;margin:0;padding:4px;width:min(244px,94vw);max-height:calc(100dvh - 16px);color:#101010;background:#c4c4c4;box-shadow:inset 2px 2px #fff,inset -2px -2px #111,4px 5px 16px #0006;border:0;font:15px/1.35 Tahoma,Arial,sans-serif;overflow:auto}
+#locales::backdrop{background:#010a182e}
+#locales header{display:flex;align-items:center;justify-content:space-between;color:#fff;background:#070879;padding:3px 4px 3px 9px}
+#locales button{font:inherit;cursor:pointer;min-height:44px;background:transparent;color:inherit;text-align:left;border:none}
+#locales header button{width:32px;min-height:32px;color:#111;background:silver;text-align:center;padding:0;font:bold 20px/1 Tahoma,sans-serif}
+#locales nav{display:grid;grid-template-columns:1fr;padding:5px 0 0;gap:1px}
+#locales nav button{padding:7px 12px;display:flex;align-items:center;gap:12px}
+#locales nav button::before{content:attr(data-code);text-transform:uppercase;font:bold 13px/1.6 monospace;padding:1px 5px;background:#fff;color:#030c51}
+#locales nav button[aria-pressed=true]::after{content:"✓";margin-left:auto}
+#locales nav button:is(:hover,:focus-visible,[aria-pressed=true]){background:#070879;color:#fff}
+#locales button:focus-visible{outline:2px dotted currentColor;outline-offset:-3px}
+#locales.office{color:#f2faff;background:#081626f7;border:1px solid #769197;border-radius:10px;padding:8px;box-shadow:0 12px 30px #0009}
+#locales.office header,#locales.office header button{background:transparent;box-shadow:none;color:#bdfde6}
+#locales.office nav button{border-radius:4px}
+#locales.office nav button::before{color:#16232a;background:#b9fae0;border-radius:3px}
+#locales.office nav button:is(:hover,:focus-visible,[aria-pressed=true]){background:#20464c}
+#locales output:not(:empty){display:block;font:14px/1.35 Tahoma,Arial,sans-serif;color:inherit;background:transparent;padding:5px 8px}
+#curriculo .cvlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:7px}
+#curriculo .cv-row{display:flex;align-items:stretch;border:1px solid #c8d1d6;min-width:0;background:#fff}
+#curriculo .cv-row a{display:flex;align-items:center;min-height:48px;min-width:0;padding:7px;gap:8px;text-decoration:none}
+#curriculo .cv-row a.document{flex:1}
+#curriculo .cv-row .cv-save::after{content:none}
+#curriculo .cv-row a.document:hover strong,#curriculo .cv-row a.document:focus-visible strong{color:white}
+#curriculo .cv-row .cv-save{flex:0 0 48px;justify-content:center;color:#151663;background:#edf1f3;border-left:1px solid #ccd4da}
+#curriculo .cv-row a:is(:hover,:focus-visible){background:#070879;color:white}
+#curriculo .cv-row img{width:28px;height:30px}
+#office-book .cv-row .document{display:flex;align-items:center;gap:8px;min-height:44px;flex:1;text-decoration:none}
+#office-book .cv-row .document img{width:26px;height:30px}
+
+#curriculo .cv-row,#office-book .ob-reading .cv-row{display:block;padding:12px}#curriculo .cv-row p,#office-book .cv-row p{margin:0 0 8px;line-height:1.55}#curriculo .cv-row .document,#office-book .cv-row .document{display:flex;text-decoration:underline;width:fit-content}

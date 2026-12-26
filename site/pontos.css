@@ -1,0 +1,197 @@
+/* Inspector points follow the perspective of the 3D room. */
+#spots{position:absolute;inset:0;pointer-events:none;z-index:3;isolation:isolate}
+#spots[hidden],.starting #spots,.room-card:not([open]){display:none!important}
+#spot-lamp{--x:85%;--y:20%}
+#spot-books{--x:14%;--y:56%}
+#spot-coffee{--x:90%;--y:67%}
+#spots button{position:absolute;pointer-events:auto;left:var(--x);top:var(--y);width:46px;height:46px;transform:translate(-50%,-50%);border:none;display:grid;place-items:center;cursor:pointer;background:transparent;color:#fff;cursor:pointer;text-align:center;padding:0;touch-action:manipulation;outline-offset:1px;border-radius:50%}
+.has3d #spots button{left:var(--spot-x,var(--x));top:var(--spot-y,var(--y))}
+#spots button i{border-radius:50%;border:1.5px solid #fff9e3;width:19px;height:19px;display:grid;place-items:center;background:rgba(12,21,32,.65);box-shadow:0 1px 5px #03172499;transition:background .15s,transform .15s}
+#spots button i:before{content:"";display:block;width:7px;height:7px;border-radius:50%;background:#a3ffdb;box-shadow:0 0 6px #9fffdc}
+#spots #spot-lamp i:before{background:#ffcf77;box-shadow:0 0 6px #ffc769}
+#spots #spot-lamp[aria-pressed=false] i:before{background:transparent;box-shadow:0 0 0 1px #fff}
+#spots button span{position:absolute;opacity:0;background:#061425ef;color:#f5fff9;white-space:nowrap;top:calc(100% - 3px);padding:6px 10px;font:700 13px/1.3 Consolas,monospace;border-radius:3px;box-shadow:0 2px 6px #03142175;pointer-events:none;transition:opacity .13s}
+#spots #spot-coffee span,#spots #spot-books span{top:auto;bottom:calc(100% - 3px)}
+#spots button:is(:hover,:focus-visible) span,#spots button.ticking span{opacity:1}
+#spots button:is(:hover,:focus-visible) i{transform:scale(1.23);background:#143244}
+#spots button:focus-visible{outline:2px solid #ffdf97}
+#spots button[data-offscreen]{display:grid;top:calc(89px + env(safe-area-inset-top));left:auto;right:4%;transform:none}
+#spots #spot-lamp[data-offscreen]{right:calc(4% + 50px)}
+#spots button[data-offscreen] span{right:0}
+#spots #spot-coffee[data-offscreen] span{top:100%;bottom:auto}
+#spots #spot-books[data-offscreen]{display:flex;right:auto;align-items:center;justify-content:center;transform:none;top:max(86px,calc(env(safe-area-inset-top) + 71px));left:max(5%,env(safe-area-inset-left));width:auto;height:40px;padding:4px 10px;gap:7px;background:#071929a8;border-radius:5px}
+#spots #spot-books[data-offscreen] span{opacity:1;position:static;background:none;padding:0;font-size:12px;box-shadow:none}
+#spots #spot-books[data-offscreen] i{width:16px;height:16px}
+#room:not(.has3d) #spots{left:0;right:0;top:auto;bottom:28%;height:44px;display:flex;justify-content:center;gap:6px}
+#room:not(.has3d) #spots button{display:flex;position:static;transform:none;align-items:center;gap:7px;background:#041424d9;padding:5px 10px;width:auto;height:42px;border-radius:5px}
+#room:not(.has3d) #spots button i{flex:none;width:15px;height:15px}
+#room:not(.has3d) #spots button span{opacity:1;position:static;white-space:normal;padding:0;background:none;font-size:12px;box-shadow:none}
+@media(max-aspect-ratio:6/5){
+ #spots #spot-coffee span,#spots #spot-lamp span{right:1px}
+ #room:not(.has3d) #spots{bottom:38%;gap:3px;padding:0 4px}
+ #room:not(.has3d) #spots button{padding:3px 4px;gap:4px;flex:0 1 124px;height:46px}
+ #room:not(.has3d) #spots button span{font-size:11px}
+}
+@media(max-width:345px){#spots #spot-books[data-offscreen] span{font-size:11px}}
+@media(max-height:520px){
+ #room:not(.has3d) #spots{top:21%;bottom:auto;left:4%;right:auto;display:grid;justify-items:start;gap:3px}
+ #room:not(.has3d) #spots button{height:34px}
+ #spots #spot-books[data-offscreen]{top:16%}
+ #spots #spot-lamp[data-offscreen],#spots #spot-coffee[data-offscreen]{top:16%}
+}
+.room-card{position:fixed;inset:0;margin:auto;max-height:91dvh;max-width:94vw;background:#f8efd9;color:#152e30;padding:0;overscroll-behavior:contain;overflow:auto;box-shadow:0 27px 80px #020d20a6;border:none;line-height:1.45;text-align:left;color-scheme:light}
+.room-card::backdrop{background:#041421b5;backdrop-filter:blur(4px)}
+.room-card *{box-sizing:border-box}
+.room-card button{display:inline-flex;justify-content:center;align-items:center;cursor:pointer;min-height:40px;padding:7px 12px;color:inherit;background:transparent;font:600 15px/1.2 Tahoma,Arial,sans-serif}
+.room-card button:focus-visible{outline:3px solid #c26c27;outline-offset:1px}
+.room-card button:hover{background:#21453c16}
+.room-card .leaf-close{position:absolute;top:8px;right:9px;min-width:40px;line-height:1;font-size:26px;z-index:5}
+#journal{
+ --ink:#153f3a;--red:#984522;--paper:#fff8e9;--rule:#cbc1a5;
+ width:min(940px,94vw);height:min(654px,92vh);height:min(654px,92dvh);
+ padding:9px 10px 13px;background:#1a544c;border:1px solid #60907b;border-radius:12px;
+ box-shadow:0 6px #0e312d,0 30px 70px #0008;overflow:hidden;
+}
+#journal .leaf-close{top:22px;right:22px;min-width:44px;min-height:44px;padding:0;border-radius:5px;color:var(--ink)}
+#journal .leaves{
+ height:100%;display:grid;grid-template-columns:36% minmax(0,1fr);grid-template-rows:minmax(0,1fr);
+ border-radius:5px;box-shadow:0 3px #d8cdb2,0 5px #ad9f82,0 7px #e3d6b7;overflow:hidden;
+}
+#journal .plate{
+ position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+ padding:clamp(35px,8vh,64px) 25px clamp(28px,6vh,48px);text-align:center;
+ background:linear-gradient(90deg,transparent 82%,#805c3210 95%,#6f583b33),repeating-linear-gradient(#f8eed5 0 26px,#d8d8c1 26px 27px);
+ color:var(--ink);font:700 clamp(26px,3vw,36px)/1.08 Georgia,serif;letter-spacing:-.036em;
+}
+#journal .plate:after{content:"";position:absolute;right:14%;top:0;width:21px;height:7%;background:#b65031;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%)}
+#journal .plate small{font:italic 21px/1.5 Georgia,serif;padding:0 9px;border-bottom:1px solid #42665e;transform:rotate(-4deg)}
+#journal .engraving{display:grid;place-items:center;min-height:0;width:75%;max-width:185px;aspect-ratio:1;margin:15px auto;filter:drop-shadow(3px 4px #805a2921)}
+#journal .engraving svg{display:block;width:100%;height:100%;min-height:0}
+#journal .leaf{
+ display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:14px;min-height:0;min-width:0;
+ background:linear-gradient(90deg,#75572e2b,transparent 7%),var(--paper);padding:13px 28px 11px 36px;
+}
+#guide-index{
+ display:block;width:calc(100% - 39px);min-width:0;min-height:42px;text-overflow:ellipsis;
+ border:1px solid #aaac8e;background:#f7ecd1;color:var(--ink);
+ border-radius:5px;padding:7px 10px;font:600 15px/1.3 Tahoma,Arial,sans-serif;cursor:pointer;
+}
+#guide-index:hover{border-color:var(--ink)}
+#journal :is(button,select,a,article):focus-visible{outline:2px solid #aa4e21;outline-offset:1px}
+#journal article{
+ display:block!important;background:none;color:#203530;min-height:0;width:100%;max-width:none;overflow-y:auto;overscroll-behavior:contain;
+ margin:0;padding:4px 10px 0 0;scrollbar-color:#97ab96 transparent;scrollbar-width:thin;
+ font:18px/1.4 Georgia,'Times New Roman',serif;overflow-wrap:break-word;
+}
+#journal article small{display:block;text-transform:uppercase;letter-spacing:.085em;color:var(--red);font:bold 13px/1.35 Consolas,monospace}
+#journal h2{color:var(--ink);font:700 32px/1.08 Georgia,serif;margin:8px 0 11px;letter-spacing:-.03em}
+#journal p{margin:0 0 .76em;font:inherit}
+#journal ol{counter-reset:guide;list-style:none;padding:0;margin:15px 0 17px;display:grid;gap:11px}
+#journal li{counter-increment:guide;position:relative;padding-left:34px;margin:0}
+#journal li::before{
+ content:counter(guide);display:grid;place-items:center;position:absolute;top:1px;left:0;min-width:23px;min-height:23px;
+ color:#fdf4d8;background:#22584e;border-radius:50%;font:700 14px/1.1 Consolas,monospace;
+}
+#journal kbd{font:bold .84em/1.55 Consolas,monospace;background:#f6ebcc;border:1px solid #cbbd98;border-radius:4px;box-shadow:0 1px #b29d7e;padding:.06em .35em;color:var(--ink);white-space:nowrap}
+#journal article aside{padding:8px 12px;border-left:3px solid #b4562d;background:#f6ecd2;color:#583d22;font:italic 17px/1.36 Georgia,serif}
+#journal .guide-source{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:#226251;text-decoration:underline;text-underline-offset:3px;font:600 14px/1.35 Tahoma,Arial,sans-serif}
+#journal .guide-source:after{content:"↗";font:18px Arial}
+.cup-options,#journal .turns{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#journal .turns{border-top:1px solid var(--rule);padding-top:8px;font:bold 15px/1 Consolas,monospace;color:var(--ink)}
+#journal .turns button{font:24px/1 Arial,sans-serif;border:1px solid #859c87;background:#fcf4dd;border-radius:5px;min-width:59px;min-height:43px;padding:0}
+#journal .turns #leaf-next{background:var(--ink);border-color:var(--ink);color:#fff7de}
+#journal .turns button:hover{background:#e8e1c4;border-color:#153f3a}
+#journal .turns #leaf-next:hover{background:#226251}
+#journal .turns button:active{transform:translateY(1px)}
+@media(max-width:870px){
+ #journal .leaves{grid-template-columns:32% minmax(0,1fr)}
+ #journal .leaf{padding-inline:25px 20px}
+ #journal .plate{padding-inline:16px}
+ #journal article{font-size:17px}
+}
+@media(max-height:520px) and (min-width:701px){
+ #journal .plate{padding:30px 12px 12px;font-size:23px}
+ #journal .engraving{margin:5px;max-width:118px}
+ #journal .plate small{font-size:17px}
+ #journal .leaf{gap:4px;padding-block:6px}
+ #journal .leaf-close{top:15px}
+ #journal .turns{padding-top:4px}
+}
+@media(max-width:700px){
+ #journal{height:min(778px,94dvh);max-height:94dvh;padding:6px 6px 11px}
+ #journal .leaves{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ #journal .plate{padding:6px 52px 6px 14px;gap:11px;flex-direction:row;justify-content:start;background:#eee3c5;font-size:clamp(17px,4.7vw,20px);text-align:left;letter-spacing:-.02em}
+ #journal .plate small,#journal .plate:after{display:none}
+ #journal .engraving{order:-1;width:47px;margin:0;flex-shrink:0}
+ #journal .leaf{padding:11px 15px 9px;gap:9px;background:var(--paper)}
+ #journal .leaf-close{top:16px;right:10px}
+ #guide-index{width:100%;font-size:16px;min-height:44px;padding-inline:7px}
+ #journal article{font-size:17px;padding-right:3px}
+ #journal h2{font-size:26px;margin:6px 0 10px}
+ #journal ol{gap:10px;margin:12px 0 14px}
+ #journal li{padding-left:30px}
+ #journal article aside{font-size:16px;padding:7px 10px}
+ #journal .turns{padding-top:7px}
+ #journal .turns button{min-height:44px}
+}
+@media(max-width:365px){
+ #journal .leaf{padding-inline:11px}
+ #journal .plate{font-size:18px;padding-left:10px;gap:8px}
+ #journal article{font-size:16px}
+ #journal h2{font-size:23px}
+}
+@media(max-height:545px) and (max-width:700px){
+ #journal .plate{display:none}
+ #journal .leaves{grid-template-rows:minmax(0,1fr)}
+ #journal .leaf{gap:4px;padding-block:6px}
+ #journal .leaf-close{top:14px}
+ #journal .turns{padding-top:4px}
+ #guide-index{width:calc(100% - 43px)}
+}
+#cafe{width:min(385px,93vw);border-radius:8px;padding:28px 24px 18px;text-align:center;border:5px solid #194c46;background:#fcf5e4}
+#cafe .cup-label{font:700 12px Consolas,monospace;letter-spacing:.09em;color:#824222}
+#cafe h2{font:700 28px/1.15 Georgia,serif;letter-spacing:-.02em;color:#153932;margin:12px 0 22px}
+#cup-clock{font:700 62px/1 Consolas,monospace;letter-spacing:-.06em;color:#19483d;margin:19px 0 0}
+#cup-note{font:italic 16px/1.35 Georgia,serif;margin:9px 0 21px}
+#cafe .cup-options button{flex:1;background:#f8edd3;border:1px solid #bcae93;border-radius:4px;font-size:14px;padding:6px 3px}
+#cafe .cup-options button[aria-pressed=true],#cafe #cup-go{background:#19483d;color:#fff6e3;border-color:#19483d}
+#cafe .cup-options button:hover{border-color:#653f24}
+#cafe #cup-songs{font-size:14px;color:#754523;margin-top:8px}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.still) .room-card[open]{animation:leaf-in .26s ease-out}
+ @keyframes leaf-in{from{opacity:0;transform:translateY(12px)}}
+}
+
+.room-card h2{background:none;padding:0}
+
+
+/* The portrait fallback uses the full office photo and its own touch map. */
+@media(max-aspect-ratio:1/1){
+ #spots #spot-books:not([data-offscreen]) span{left:0}
+ #room:not(.has3d){background:linear-gradient(#04111b 0%,#123343 38%,#03111b 70%,#020b12)}
+ #room:not(.has3d) .rig,#room:not(.has3d) #spots{
+   position:absolute;display:block;left:0;right:auto;top:41%;bottom:auto;
+   translate:0 -50%;width:100%;height:58.82353vw;max-width:none;padding:0;
+ }
+ #room:not(.has3d) .rig{
+   aspect-ratio:1190/700;transform-origin:50.25% 40.4%;animation:none;
+   -webkit-mask-image:linear-gradient(transparent,black 13%,black 95%,transparent);
+   mask-image:linear-gradient(transparent,black 13%,black 95%,transparent);
+ }
+ #room:not(.has3d) .rig:after{left:36.4%;top:21%;width:27.8%;height:39%}
+ #room:not(.has3d) .rig .led{width:1.18%;top:66.25%;left:64.18%}
+ #room:not(.has3d).starting .rig{transform:scale(3.75)}
+ #room:not(.has3d) #spots button{
+   display:grid;place-items:center;position:absolute;top:var(--y);left:var(--x);right:auto;
+   width:46px;height:46px;transform:translate(-50%,-50%);background:transparent;padding:0;
+ }
+ #room:not(.has3d) #spots #spot-books{--y:71%}
+ #room:not(.has3d) #spots #spot-coffee{--y:83%}
+ #room:not(.has3d) #spots button i{width:19px;height:19px}
+ #room:not(.has3d) #spots button span{
+   position:absolute;bottom:calc(100% - 3px);top:auto;white-space:nowrap;opacity:0;
+   font-size:13px;background:#061425ef;padding:6px 10px;
+ }
+ #room:not(.has3d) #spots button:is(:hover,:focus-visible) span,
+ #room:not(.has3d) #spots button.ticking span{opacity:1}
+}

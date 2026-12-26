@@ -1,0 +1,159 @@
+#jogos .game-catalog {
+  container-type:inline-size;
+  flex:1;
+  min-height:0;
+  overflow:auto;
+  background:#fffef8;
+  padding:3px;
+}
+#jogos .game-path {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  border-bottom:1px solid #acacac;
+  background:#efefeb;
+  padding:6px 12px;
+  font:14px Consolas,monospace;
+}
+#jogos img {image-rendering:pixelated;width:36px}
+#jogos .game-path img {width:20px}
+#jogos .game-intro {display:flex;align-items:center;gap:14px;padding:17px 18px 12px}
+#jogos .game-intro img {width:52px}
+#jogos h2 {margin:0;color:#001a72;font:bold 29px/1.1 Tahoma,Arial,sans-serif;letter-spacing:-.04em}
+#jogos p {margin:4px 0 0;font-size:14px}
+#jogos nav {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px;padding:0 12px}
+#jogos nav a {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 8px;
+  border:1px dotted transparent;
+  font-weight:bold;
+  color:#141527;
+  text-decoration:none;
+  line-height:1.28;
+}
+#jogos nav small {display:block;margin-top:3px;font-size:13px;font-weight:400;color:#384754}
+#jogos nav a:is(:hover,:focus-visible) {background:#000080;color:white;border-color:white}
+#jogos nav a:is(:hover,:focus-visible) small{color:white}
+#jogos .game-note {padding:12px 5px 8px;border-top:1px dotted #8f9494;margin:13px 15px 0;line-height:1.4;color:#34404c}
+#jogos .game-symbol {
+  width:34px;
+  height:34px;
+  flex:none;
+  display:grid;
+  place-items:center;
+  color:#081c4a;
+  background:#ffd863;
+  box-shadow:inset 2px 2px #fff3a7,inset -3px -3px #ab6628,0 0 0 1px #172139;
+  font:900 24px/1 Consolas,monospace;
+}
+#jogos .gs-guess{color:white;background:#126f73;box-shadow:inset 2px 2px #7aecdb,inset -3px -3px #02404e,0 0 0 1px #172139}
+#jogos .gs-action{background:#071735;box-shadow:inset 2px 2px #435371,inset -3px -3px #000,0 0 0 1px #172139}
+#jogos .gs-action:after{content:"";width:21px;height:24px;background:#ffb549;clip-path:polygon(47% 0,95% 0,62% 40%,94% 40%,20% 100%,36% 58%,5% 58%)}
+#jogos .gs-trail{background:linear-gradient(#6bc4f3 60%,#77b851 60%);position:relative;box-shadow:inset -2px -2px #184e41,0 0 0 1px #172139}
+#jogos .gs-trail:after{content:"";position:absolute;inset:4px 2px 7px;background:linear-gradient(#fff 25%,#315375 25%);clip-path:polygon(0 100%,42% 0,66% 60%,80% 33%,100% 100%)}
+#jogos .gs-block{background:linear-gradient(90deg,transparent 65%,#14234355 65%),linear-gradient(#8edbd7 31%,#3468be 31%);box-shadow:inset -2px -2px #132464,0 0 0 1px #172139}
+@container (max-width:510px) {
+  #jogos nav {grid-template-columns:1fr;gap:1px;padding:0 8px}
+  #jogos nav a {padding:8px}
+  #jogos .game-intro{padding:10px 11px}
+  #jogos .game-intro img {display:none}
+  #jogos .game-note {margin:8px}
+}
+.game .game-shell {
+  flex:1;
+  display:flex;
+  min-height:0;
+  flex-direction:column;
+  gap:3px;
+  overflow:auto;
+  container-type:inline-size;
+}
+.game .game-screen {position:relative;min-height:110px;flex:1;background:#061322;overflow:hidden}
+.game .game-screen iframe {position:absolute;inset:0;display:block;width:100%;height:100%;border:0}
+.game:not(.front) iframe {pointer-events:none}
+.game .game-cover {
+  position:absolute;inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:safe center;
+  align-items:center;
+  overflow:auto;
+  padding:10px;
+  background:#081d35;
+  color:white;
+  font-size:15px;
+  text-align:center;
+}
+.game .game-cover strong {display:block;color:#9cf4cc;margin-bottom:8px;font-size:17px}
+.game .game-cover p {margin:0;max-width:50ch}
+.game .game-bar {display:flex;align-items:center;gap:4px}
+.game .game-bar .raised {min-height:32px;font-size:14px;padding:5px 9px}
+.game .game-info {flex:1;min-width:0;padding:5px 7px;font-size:13px;overflow-wrap:anywhere}
+.game .game-info a {color:#000073}
+#doom .game-info[data-pointer=locked],#minecraft .game-focus[aria-pressed=true] {background:#004451;color:#fff}
+#doom .game-info:is([data-pointer=drag],[data-pointer=fallback]) {background:#fff5cb;color:#322a05}
+#minecraft .game-focus {font-weight:bold;color:#053f45}
+@container (max-width:430px){
+  .game .game-bar {flex-wrap:wrap}
+  .game .game-info {flex-basis:100%}
+  .game .game-bar button {flex:1}
+  .game .game-bar .raised {min-height:37px}
+}
+@media(max-height:425px){
+  .game .game-bar .raised {font-size:13px;min-height:26px;padding:3px 6px}
+  .game .game-info {padding:2px 6px;font-size:12px}
+}
+
+.game .game-panel{position:absolute;inset:0;overflow:hidden}
+.game .game-panel.game-adapt{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;background:#101117}
+.game .game-adapt:before{display:block;content:"";height:var(--extent,100%);pointer-events:none}
+.game .game-info{line-height:1.28}
+.game .game-bar .game-scroll.raised{font-size:12px;min-height:25px;padding:3px 6px;margin-left:6px;vertical-align:middle}
+.game .game-info:has(.game-scroll:not([hidden])){padding:3px 5px}
+@container(max-width:350px){.game .game-info:has(.game-scroll:not([hidden])){font-size:11px}}
+
+.game .game-cover{z-index:1}
+.game .game-cover p{max-width:51ch;white-space:pre-line;line-height:1.55}
+.game .game-bar{flex-wrap:wrap}
+.game .game-bar .game-local{font-weight:bold;color:#053f45}
+.game .game-bar .raised{padding-inline:7px}
+@container(max-width:560px){
+  .game .game-info{flex:1 0 100%;text-align:center;font-size:12px;padding:4px 5px}
+  .game .game-bar .raised{flex:1;padding:2px 4px;white-space:nowrap;min-width:0;font-size:13px}
+}
+@container(max-width:325px){
+  .game .game-bar .raised{font-size:12px;flex:auto;min-width:45px;padding-inline:4px}
+}
+@container(max-width:390px){
+  #minecraft .game-bar .raised{flex:auto;font-size:12px}
+}
+@media (max-height:430px){
+ .game .game-bar{gap:2px}
+ .game .game-info{font-size:12px}
+ .game .game-bar .raised{min-height:28px}
+}
+#doom .game-info[data-pointer=hover]{background:#e2f6ec;color:#053f45}
+.game .game-test{font-weight:bold;color:#00004b}
+.game .game-proof{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:4px 6px;background:#fff5cb;color:#322a05;
+  font:13px/1.35 Tahoma,Arial,sans-serif;
+}
+.game .game-proof[hidden]{display:none}
+.game .game-proof[data-result=granted]{background:#e2f6ec;color:#07352c}
+.game .game-proof span{flex:1;min-width:min(100%,190px)}
+.game .game-proof button{font-size:13px;min-height:30px;padding:4px 7px}
+.game .game-proof .game-dismiss{font:bold 20px/1 Arial,sans-serif;min-width:30px}
+.game .game-proof input{flex:1 0 100%;min-width:0;width:100%;font-size:13px}
+@container(max-width:700px){
+  #minecraft .game-info{flex:1 0 100%;text-align:center;font-size:12px;padding:3px 4px}
+  #minecraft .game-bar .raised{flex:auto;min-width:0;font-size:13px;padding:3px 5px}
+}
+
+.game .game-proof .game-edge{font-size:13px;font-weight:bold;display:inline-flex;align-items:center;min-height:30px;padding:4px 7px;text-decoration:none;color:#002262}
+.game .game-proof .game-edge[hidden],.game .game-proof[data-result=retry] :is(.game-edge,.game-retry-copy){display:none}
+/* The host owns the pointer during a confirmed lock. Keep focus in DOS for keyboard input. */
+#doom .game-screen[data-host-lock] iframe{pointer-events:none}
+@media (pointer:coarse) and (hover:none){.game .game-test{display:none}}

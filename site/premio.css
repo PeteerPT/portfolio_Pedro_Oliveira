@@ -1,0 +1,49 @@
+/* Collectible guest cards inside the original shutdown sequence. */
+.trophy-progress{display:block;margin:0 18px;font:13px/1.35 Tahoma,Arial,sans-serif;color:#142347}
+#menu #trophies{font-weight:bold}
+#trophies canvas{width:24px;height:24px;image-rendering:pixelated}
+#gag.prize-round #gagtext{min-height:0;padding:14px 0 8px}
+#gag.prize-round #gagtext p{margin:0 0 5px}
+#gag.prize-round .goodnight{margin:14px auto;padding:10px 15px}
+#gag.prize-round #gagactions{position:sticky;bottom:0;background:#08090b;z-index:1;padding:10px 0 max(10px,env(safe-area-inset-bottom))}
+#prize:not(:empty){margin-top:16px}
+.trophy-card{
+  --tint:#93ffd2;position:relative;display:grid;grid-template-columns:116px 1fr;
+  align-items:center;gap:12px 20px;max-width:100%;margin:auto;padding:16px;
+  color:#fff9e6;background:#131732;border:2px solid var(--tint);
+  box-shadow:inset 0 0 0 3px #131732,inset 0 0 0 4px #fffae626;
+  font:16px/1.35 Tahoma,Arial,sans-serif
+}
+.trophy-card.gold{--tint:#ffdb69}
+.trophy-title{
+  grid-column:1/-1;color:var(--tint);padding-bottom:8px;
+  border-bottom:1px dashed #edf4ff66;font:bold 14px/1.3 Consolas,monospace
+}
+.trophy-art{image-rendering:pixelated;width:100%;aspect-ratio:1/1}
+.trophy-card .trophy-art{grid-row:2/4;align-self:center}
+.trophy-copy b{display:block;font-size:clamp(20px,4vw,25px);color:var(--tint);margin:0 0 5px;line-height:1.15}
+.trophy-tools{grid-column:2;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.trophy-tools span{font-size:14px}
+.trophy-tools button.raised{font-size:14px;min-height:42px}
+button.raised.trophy-off{background:#ffdb69}
+button.raised.trophy-off:hover{background:#ffeeb1}
+dialog.raised.trophy-mode{width:min(94vw,560px);max-height:92vh;max-height:92dvh;overflow:auto}
+dialog.trophy-mode>:not(.trophy-collection){display:none!important}
+.trophy-collection h2{margin:0}
+.trophy-collection .trophy-card{margin:10px 6px}
+.trophy-collection>button{display:flex;margin:8px 6px 6px auto;min-width:106px}
+@media (max-width:570px),(max-height:570px){
+  .trophy-card{font-size:14px;grid-template-columns:70px 1fr;gap:10px 12px;padding:12px}
+  .trophy-title{font-size:13px}
+  .trophy-card .trophy-art{grid-row:2}
+  .trophy-tools{grid-column:1/-1;justify-content:space-between}
+  .trophy-tools span{font-size:13px}
+  #gag.prize-round .post{padding-top:10px}
+  #gag.prize-round .post-top{font-size:14px}
+  #gag.prize-round #gagtext{font-size:14px}
+  #prize:not(:empty){margin-top:10px}
+}
+@media (prefers-reduced-motion:no-preference){
+  html:not(.still) #prize .trophy-art{animation:trophy-in .48s cubic-bezier(.15,.83,.4,1.4) both}
+}
+@keyframes trophy-in{from{transform:translateY(7px) scale(.72);opacity:0}to{transform:none;opacity:1}}

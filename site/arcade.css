@@ -1,0 +1,161 @@
+.po-arcade {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1;
+  gap: 4px;
+  font: 15px/1.35 Tahoma,Arial,sans-serif;
+}
+.po-arcade .arc-switch,.po-arcade .arc-controls {
+  display: flex;
+  gap: 4px;
+}
+.po-arcade .arc-switch button {flex: 1}
+.po-arcade button.raised {
+  font-size: 15px;
+  padding: 5px 8px;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+.po-arcade .arc-switch button[aria-pressed=true] {
+  box-shadow: inset 1px 1px #141414,inset -1px -1px white,inset 2px 2px #787878;
+  font-weight: bold;
+  color: #000080;
+  background: #e6e6e6;
+}
+.po-arcade .arc-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fffef6;
+  padding: 12px;
+  container-type: inline-size;
+}
+.po-arcade .arc-body {max-width: 550px; margin: auto}
+.po-arcade .arc-head {
+  background: #001f44;
+  color: #fff;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 1px 1px #08080b,inset -1px -1px #6386a1;
+}
+.po-arcade .arc-head svg {width: 46px; flex-shrink: 0}
+.po-arcade .arc-head strong {font: bold 18px/1.25 Consolas,monospace}
+.po-arcade .arc-copy {white-space: nowrap}
+.po-arcade .arc-stats {font-size: 13px;color: #b7f6da}
+.po-arcade .arc-meter {
+  margin-left: auto;
+  display: flex;
+  gap: 3px;
+  align-items: end;
+}
+.po-arcade .arc-meter i {
+  width: 10px;
+  height: 7px;
+  background: #51667c;
+}
+.po-arcade .arc-meter i.live {background: #9afac0}
+.po-arcade .arc-meter i:nth-child(2) {height: 12px}
+.po-arcade .arc-meter i:nth-child(3) {height: 17px}
+.po-arcade .arc-meter i:nth-child(4) {height: 22px}
+.po-arcade .arc-meter i:nth-child(5) {height: 27px}
+.po-arcade .arc-meter i:nth-child(6) {height: 32px}
+.po-arcade .arc-clue {margin: 12px 0; font-weight: bold}
+.po-arcade .arc-word {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 46px;
+  gap: 4px;
+  background: #ececdf;
+  border: 1px solid #c8caba;
+  color: #0c2b65;
+  font: bold 23px Consolas,monospace;
+}
+.po-arcade .arc-word span {
+  display: inline-block;
+  min-width: 1em;
+  text-align: center;
+}
+.po-arcade .arc-pad {
+  display: grid;
+  grid-template-columns: repeat(9,1fr);
+  gap: 4px;
+  margin: 12px 0 0;
+}
+.po-arcade .arc-pad button.raised {
+  min-width: 0;
+  font: bold 18px Consolas,monospace;
+  padding-inline: 0;
+  position: relative;
+}
+.po-arcade .arc-pad button[aria-disabled=true] {
+  cursor: default;
+  background: #e5e5e5;
+  color: #585858;
+  box-shadow: inset 1px 1px #888;
+}
+.po-arcade .arc-pad button[data-match=ausente],
+.po-arcade .arc-pad button[data-match=usada] {text-decoration: line-through}
+.po-arcade .arc-pad button[data-match=certa] {
+  background:#b2ecd8;
+  color:#044739;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.po-arcade .arc-status {
+  color:#2c3742;
+  font-size:14px;
+  margin-block:10px;
+}
+.po-arcade .arc-controls button:disabled {color:#505050;cursor:default}
+.po-arcade .arc-controls button:last-child {margin-left:auto}
+.po-arcade [hidden] {display:none!important}
+.po-arcade[data-mode="1"] .arc-pad {grid-template-columns: repeat(6,1fr)}
+.po-arcade[data-mode="1"] .arc-pad button {min-height:44px}
+.po-arcade[data-mode="1"] .arc-word {letter-spacing:.3em}
+.po-arcade[data-mode="1"] .arc-clue {font-weight: normal;font-size:14px}
+.po-arcade .arc-clue>div {
+  display:grid;
+  grid-template-columns:74px 1fr;
+  gap:4px;
+  padding:6px 0;
+  border-bottom:1px dotted #999;
+}
+.po-arcade .arc-solved strong {color:#005d48}
+@container (max-width: 375px){
+  .po-arcade .arc-pad {grid-template-columns: repeat(7,1fr); gap:3px}
+  .po-arcade .arc-meter i {width:6px}
+  .po-arcade .arc-head svg {width:35px}
+  .po-arcade .arc-head {gap:6px;padding:8px}
+  .po-arcade .arc-head strong {font-size:16px}
+  .po-arcade .arc-stats {font-size:12px}
+  .po-arcade .arc-word {font-size:20px;gap:3px}
+}
+@container (max-width: 265px){
+  .po-arcade .arc-head svg {display:none}
+  .po-arcade .arc-controls button {font-size:13px;padding:3px}
+}
+
+.po-arcade .arc-switch button.raised{font-size:clamp(12px,3.8vw,15px);padding-inline:3px;overflow-wrap:anywhere;line-height:1.18}
+.po-arcade .arc-word span{min-width:0.8em}
+.po-arcade .arc-copy{white-space:normal}
+.po-arcade .arc-status{line-height:1.4}
+.po-arcade .dict-panel .arc-pad{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.po-arcade .dict-panel .arc-pad button.raised{font:bold 20px Consolas,monospace;min-height:44px}
+.po-arcade .dict-panel .arc-controls{flex-wrap:wrap;margin-top:8px}
+.po-arcade .dict-panel .arc-controls button{flex:auto}
+.po-arcade .dict-panel .arc-controls button:first-child{color:#071e58;font-weight:bold}
+.po-arcade .dict-panel small{display:block;color:#344755;margin-top:12px;font-size:12px}
+.po-arcade .dict-found{padding:9px;min-height:39px;background:#ddecde;color:#085440;font-weight:bold;overflow-wrap:anywhere}
+.po-arcade .dict-panel .arc-clue{font-size:14px}
+.po-arcade .dict-panel .arc-word{letter-spacing:.18em}
+@container(max-width:350px){
+  .po-arcade .arc-head svg{display:none}
+  .po-arcade .arc-controls button.raised{font-size:13px;padding:4px}
+  .po-arcade .arc-clue>div{grid-template-columns:64px 1fr}
+  .po-arcade .arc-word span{min-width:.76em}
+}

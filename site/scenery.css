@@ -1,0 +1,80 @@
+/* Abaixo dos atalhos. A imagem CSS original continua disponível em qualquer falha. */
+#desktop > .lake {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:78% center;
+  image-rendering:pixelated;
+  pointer-events:none;
+  z-index:-1;
+}
+@media(min-width:800px) and (min-height:550px){
+  #desktop > .lake {object-position:center}
+}
+@media(max-width:799px){
+  #desktop > .lake {object-position:82% center}
+}
+
+/* A fotografia de reserva inclui toda a secretária, mesmo em retrato. */
+.ready #room .rig {isolation:isolate}
+.ready #room:not(.has3d) .rig::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:1;
+  background:
+    radial-gradient(ellipse 10.1% 2.4% at 85% 24%,#261807 75%,transparent),
+    radial-gradient(ellipse 32% 61% at 86% 37%,#472d125c,transparent);
+  opacity:var(--lamp-dark,0);
+}
+.ready #room.lamp-off:not(.has3d) .rig picture img{filter:grayscale(1)}
+.ready #room.lamp-off:not(.has3d) .rig::before {
+  opacity:1;
+  background:
+    radial-gradient(ellipse 10.1% 2.4% at 85% 24%,#0b1724 77%,transparent),
+    linear-gradient(118deg,#679bd1,#365d85 72%,#233f5e);
+  mix-blend-mode:multiply;
+}
+.ready #room.lamp-off:not(.has3d) .led{z-index:2}
+@media(prefers-reduced-motion:no-preference) {
+  .ready #room:not(.has3d):not(.starting) .led {
+    background:#ffbe50;
+    box-shadow:0 0 5px #ff8e25,0 0 15px 3px #ff8b17bd;
+    animation:standby-led 3.6s ease-in-out infinite;
+  }
+  @media(min-aspect-ratio:1001/1000) {
+    .ready #room:not(.has3d):not(.starting) .rig picture::before,
+    .ready #room:not(.has3d):not(.starting) .rig picture::after {
+      content:"";
+      position:absolute;
+      bottom:25.4%;
+      left:88.1%;
+      width:7.8%;
+      height:31%;
+      z-index:1;
+      pointer-events:none;
+      transform-origin:50% 100%;
+      background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 200'%3E%3Cdefs%3E%3ClinearGradient id='m' x1='0' x2='0' y1='0' y2='1'%3E%3Cstop stop-color='%23ffe9d4' stop-opacity='0'/%3E%3Cstop offset='.7' stop-color='%23ffe9d4'/%3E%3Cstop offset='1' stop-color='%23ffe9d4' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M50 200C16 168 79 141 41 110S88 54 28 0C67 54 0 83 32 115S12 174 50 200' fill='url(%23m)'/%3E%3C/svg%3E") center bottom / contain no-repeat;
+      filter:blur(2.5px);
+      animation:coffee-steam 3.9s ease-in-out infinite;
+    }
+    .ready #room:not(.has3d):not(.starting) .rig picture::after {
+      left:89.8%;
+      scale:-1 .86;
+      animation-duration:3.3s;
+      animation-delay:-2.3s;
+    }
+  }
+  #room.still .rig::before, #room.still .led, #room.still picture::before, #room.still picture::after,
+  html.still #room .rig, html.still #room .rig::before, html.still #room .led,
+  html.still #room picture::before, html.still #room picture::after {animation-play-state:paused!important}
+  @keyframes standby-led {50%{opacity:.5}}
+  @keyframes coffee-steam {
+    0% {transform:scale(.6,.5) skewX(-5deg);opacity:0}
+    40% {transform:scale(.8,.83) skewX(5deg);opacity:.54}
+    100% {transform:translateY(-13%) scale(1.13) skewX(-9deg);opacity:0}
+  }
+}

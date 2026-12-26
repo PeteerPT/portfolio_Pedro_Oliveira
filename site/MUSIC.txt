@@ -1,0 +1,37 @@
+PO95 / V7  ·  Lo-fi
+
+PT   Instrumentais criados para o PO95 com Sound. Volume, pausas e finais ajustados.
+EN   Instrumentals created for PO95 using Sound. Volume, pauses and fades edited.
+FR   Morceaux instrumentaux créés pour PO95 avec Sound. Volume, silences et fondus ajustés.
+ES   Instrumentales creados para PO95 con Sound. Volumen, pausas y fundidos ajustados.
+
+01   Café de Janela              Café Jazz      1:53
+02   Último Elétrico             Noite          2:05
+03   Pixel de Chuva              Chuva          1:26
+04   Maré Baixa                  Bossa Nova     2:06
+05   Suspender                   Foco           1:48
+06   Guardar Jogo                Arcade         1:55
+07   Mesa do Canto               Café Jazz      2:01
+08   Linha de Comandos           Foco           2:12
+09   Chuva nos Vidros            Chuva          2:16
+10   Sombra na Areia             Bossa Nova     1:56
+11   Turno da Noite              Noite          1:58
+12   Ecrã de Pausa               Arcade         1:44
+13   Mais uma Bica               Café Jazz      1:58
+14   Foco Suave                  Foco           2:23
+15   Rua Molhada                 Chuva          2:04
+16   Varanda ao Sul              Bossa Nova     2:12
+17   Faróis na Serra             Noite          2:00
+18   Um Crédito                  Arcade         1:55
+19   Disco de Vinil              Café Jazz      2:04
+20   Modo Silencioso             Foco           2:16
+21   Depois da Trovoada          Chuva          1:59
+22   Passeio de Domingo          Bossa Nova     1:54
+23   Avenida Vazia               Noite          2:15
+24   Memória de 8 Bits           Arcade         2:02
+25   Leite e Canela              Café Jazz      2:08
+26   Uma Coisa de Cada Vez       Foco           2:10
+27   À Espera do Autocarro       Chuva          1:50
+28   Fim de Tarde                Bossa Nova     2:06
+29   Luzes no Retrovisor         Noite          2:00
+30   Continuar Amanhã            Arcade         1:53

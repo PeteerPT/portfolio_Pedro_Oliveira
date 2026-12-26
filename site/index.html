@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-PT">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#091834">
+<title>Pedro Oliveira · PO95</title><link rel="icon" href="pc.svg">
+<link rel="preload" href="horizon.png" as="image">
+<style id="picker-style">
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;font:16px/1.35 Consolas,"Courier New",monospace;color:#fffbea;background:#071528;isolation:isolate}
+.view{position:fixed;inset:0;z-index:-1;overflow:hidden;background:#101a44}
+.sky{position:absolute;inset:0;background:#131c46 url(horizon.png) center/100% 100% no-repeat;image-rendering:pixelated}
+.view:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#040b2322 5%,transparent 42%,#15092518 76%,#020b21a8),radial-gradient(ellipse at 50% 46%,#13133533,transparent 58%)}
+header,footer{display:flex;align-items:center;justify-content:space-between;padding:clamp(16px,3.8vh,48px) 5%;font-size:14px;letter-spacing:.03em}
+header b{font:bold 23px/1 Tahoma,Arial,sans-serif;letter-spacing:-.08em;display:flex;align-items:center;gap:8px;color:#effff4}
+header b span{font-weight:400;color:#93ffd2;margin-left:-7px}
+header svg{width:26px;height:24px}
+header small{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:bold}
+header i{display:block;width:8px;height:8px;background:#a4ffd6;box-shadow:0 0 11px #a3ffdb}
+main{align-self:center;justify-self:center;width:min(544px,86vw);text-align:center;padding:8px 0 5vh}
+.machine{width:clamp(89px,15vh,143px);margin:0 auto 24px;position:relative;display:block;filter:drop-shadow(0 7px 0 #16153280)}
+h1{line-height:1;margin:0 auto;filter:drop-shadow(0 2px 0 #824e81) drop-shadow(0 4px 0 #131434) drop-shadow(0 5px 16px #2c13476e)}
+h1 img{display:block;width:100%}
+#role{margin:17px 0 36px;color:#fff;font-size:clamp(15px,2.4vw,20px);font-weight:bold;text-shadow:0 2px 1px #211b4f,0 1px 5px #11102a}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 15px;max-width:486px;margin:auto}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+nav a{--accent:#92ffd6;position:relative;display:flex;align-items:center;gap:13px;font:600 17px Tahoma,Arial,sans-serif;background:#101a39eF;padding:14px 15px;box-shadow:0 4px #071125,0 5px 15px #10113631,inset 0 0 0 2px #c3ccff69;border-radius:4px;text-align:left;transition:transform .15s,background .18s}
+nav a:nth-child(2){--accent:#9ad9ff}nav a:nth-child(3){--accent:#e7bcff}nav a:nth-child(4){--accent:#ffcf95}
+nav code{background:var(--accent);font:700 15px/1 Consolas,monospace;color:#091832;padding:7px;box-shadow:inset -2px -2px #07153833,inset 2px 2px #ffffff75;border-radius:2px}
+nav a:after{content:'›';font:26px/1 Arial;margin-left:auto;color:var(--accent)}
+nav a:hover,nav a:focus-visible,nav a[aria-current]{background:#18264a;box-shadow:0 4px #080f2b,0 0 20px #679cbc44,inset 0 0 0 2px var(--accent)}
+nav a:hover,nav a:focus-visible{transform:translateY(-3px)}
+nav a:active{transform:translateY(3px)}
+a:focus-visible{outline:2px solid white;outline-offset:5px}
+footer{gap:15px;color:#dfe4fa}
+footer a{color:#f4fffb;display:inline-flex;align-items:center;min-height:42px}
+footer a:hover{text-decoration:underline;text-underline-offset:5px}
+footer span{font-size:13px;letter-spacing:.035em}
+#light:after{content:" →";margin-left:7px;color:#99ffce}
+.spark{position:absolute;width:3px;height:9px;background:#fff2cf;box-shadow:0 0 10px #f7eaff}
+.spark:before{content:'';position:absolute;inset:3px -3px;background:inherit}
+.s1{top:15%;left:30%}.s2{top:26%;left:75%}.s3{top:10%;left:62%}
+@media(min-aspect-ratio:21/10){.sky{background-size:cover;background-position:center 55%}}
+@media(max-aspect-ratio:5/4){.sky{background-size:auto 100%;background-position:64% center}}
+@media(max-width:620px){
+ header,footer{font-size:12px;padding:17px 6%}header small{font-size:12px}
+ main{width:88vw;padding:15px 0 4vh}h1{width:96%}#role{margin:15px 0 29px;font-size:clamp(13px,3.85vw,18px)}
+ .machine{width:103px;margin-bottom:20px}nav{grid-template-columns:1fr;width:min(100%,302px);gap:10px}
+ nav a{padding:10px 15px;font-size:16px}nav code{font-size:14px}
+ .sky{background-size:auto 100%;background-position:68% 50%}
+ footer span{font-size:11px}
+}
+@media(max-height:650px){header,footer{padding-block:10px}.machine{width:71px;margin-bottom:13px}#role{margin:12px 0 20px}main{padding:6px 0}nav a{padding:9px 13px}}
+@media(max-height:495px) and (orientation:landscape){.machine{display:none}header,footer{padding:3px 4%;min-height:40px}h1{max-width:335px}nav{grid-template-columns:1fr 1fr;width:100%;gap:9px}#role{font-size:15px;margin-bottom:12px}nav a{font-size:15px;padding:7px 12px}}
+@media(prefers-reduced-motion:no-preference){
+ .machine{animation:hoverpc 5s ease-in-out infinite}
+ .spark{animation:twinkle 4s steps(2) infinite}.s2{animation-delay:-2.3s}.s3{animation-delay:-1s}
+ .beam{animation:blink 1.15s steps(1) infinite}
+ main{animation:arrive .58s cubic-bezier(.15,.83,.3,1) both}
+ .leaving main{animation:go .36s ease-in both}.leaving .sky{transform:scale(1.09);transition:transform .65s}
+ body:after{content:"";position:fixed;inset:0;background:#020913;pointer-events:none;opacity:0;transition:opacity .42s ease-in}
+ body.leaving:after{opacity:1}
+ @keyframes arrive{from{opacity:0;transform:translateY(14px)}}@keyframes go{to{opacity:0;transform:translateY(-10px) scale(1.04)}}
+ @keyframes hoverpc{50%{transform:translateY(-6px)}}@keyframes twinkle{50%{opacity:.08;transform:scale(.35)}}@keyframes blink{50%{opacity:0}}
+}
+</style><link rel="stylesheet" href="sound.css"><script defer src="catalogue.js"></script><script defer src="sound.js"></script></head>
+<body>
+<div class="view" aria-hidden="true"><div class="sky"></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></div>
+<header><b><svg viewBox="0 0 28 24" fill="#93ffd2" aria-hidden="true"><path d="M0 1h5l8 10-8 10H0l8-10zM13 18h15v4H13z"/></svg> PO<span>95</span></b><small><i></i> LEIRIA · PT</small></header>
+<main>
+<svg class="machine" viewBox="0 0 62 54" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#14132e" d="M9 0h39v2h3v2h3v27h-2v2h-4v2h6v2h2v8h-4v1h1v2h2v2h2v4H0v-4h2v-2h2v-2h2v-1H3V33h8v-2H7V2h2z"/>
+<path fill="#f3e7c2" d="M9 2h36v28H9zM5 35h46v8H5zM8 46h42v2h2v2h2v2H3v-2h2v-2h3z"/>
+<path fill="#b3a5a6" d="M45 2h3v2h2v2h2v24h-2v1h-5zM14 31h30v2H14zm37 5h3v7h-3zM6 42h45v1H6zM9 28h36v2H9z"/>
+<path fill="#756581" d="M11 4h31v22H11zm12 33h14v2H23zm19 0h6v4h-6zM14 32h30v1H14zM4 51h49v1H4z"/>
+<path fill="#121936" d="M12 5h29v19H12zM24 37h12v1H24z"/>
+<path fill="#10424b" d="M15 6h23v1h2v15H14V8h1z"/>
+<path fill="#97ffe2" d="M19 11h2v1h2v2h-2v2h-2v1h-2v-2h2v-1h1v-1h-1v-1h-2v-1zM43 38h4v2h-4z"/>
+<path class="beam" fill="#91ffdc" d="M25 16h6v2h-6z"/>
+<path fill="#fffdf0" d="M9 2h36v1H9zM9 3h1v24H9zM6 35h45v1H6zM13 25h29v1H13zM10 46h38v1H10z"/>
+<path stroke="#826c80" stroke-dasharray="2 1" d="M8 47.5h41M6 49.5h11m19 0h15M8 38.5h10M8 40.5h10M48 9.5h4M48 12.5h4M48 15.5h4"/>
+<path fill="#ff954b" d="M39 27h3v1h-3z"/>
+</svg>
+<h1><img src="logo.svg" alt="Pedro Oliveira" width="486" height="42" style="height:auto"></h1>
+<p id="role">Sistemas e Infraestrutura</p>
+<nav aria-label="Idioma" id="languages">
+<a lang="pt-PT" data-lang="pt" href="pt.html"><code>PT</code>Português</a>
+<a lang="en" data-lang="en" href="en.html"><code>EN</code>English</a>
+<a lang="fr" data-lang="fr" href="fr.html"><code>FR</code>Français</a>
+<a lang="es" data-lang="es" href="es.html"><code>ES</code>Español</a>
+</nav>
+</main>
+<footer><span id="hint">Escolhe o idioma</span><a id="light" href="leve.html">Modo leve</a></footer>
+<script>
+(()=>{
+ const menu=[...document.querySelectorAll('nav a')],light=document.getElementById('light');
+ const labels={pt:['Sistemas e Infraestrutura','Escolhe o idioma','Modo leve','Idioma'],en:['Systems and Infrastructure','Choose your language','Light mode','Language'],fr:['Systèmes et infrastructure','Choisissez la langue','Mode léger','Langue'],es:['Sistemas e infraestructura','Elige el idioma','Modo ligero','Idioma']};
+ let current=navigator.language.slice(0,2);
+ try{current=localStorage.getItem('po95v7.language')||current}catch{}
+ if(!Object.hasOwn(labels,current))current='pt';
+ const hash=performance.getEntriesByType("navigation")[0]?.type==="reload"?"":/^#[a-z]+$/.test(location.hash)?location.hash:'';
+ const returning=location.search==='?light';
+ function show(lang){
+   const t=labels[lang];document.documentElement.lang=lang==='pt'?'pt-PT':lang;
+   document.getElementById('role').textContent=t[0];document.getElementById('hint').textContent=t[1];
+   document.getElementById('languages').setAttribute('aria-label',t[3]);light.textContent=t[2];
+   light.href=(lang==='pt'?'leve':'leve-'+lang)+'.html'+hash;light.dataset.lang=lang;
+   menu.forEach(el=>{if(el.dataset.lang===lang)el.setAttribute('aria-current','true');else el.removeAttribute('aria-current')})
+ }
+ show(current);
+ for(const a of menu){
+   const l=a.dataset.lang;
+   a.href=(returning?(l==='pt'?'leve':'leve-'+l):l)+'.html'+hash;
+   a.onfocus=()=>show(l);
+ }
+ function moveChoice(e){
+   if(e.target.closest('#mixbox')||!e.key.startsWith('Arrow'))return;e.preventDefault();
+   const i=menu.findIndex(a=>a.hasAttribute('aria-current')),step=['ArrowDown','ArrowRight'].includes(e.key)?1:-1;
+   menu[(i+step+4)%4].focus();
+ }
+ document.addEventListener('keydown',moveChoice);
+ // A fresh document may require another gesture on iOS. When the lounge is
+ // active, keep its original audio node and load the chosen room around it.
+ // Direct URLs, light mode, no-script navigation and muted visits stay native.
+ let switching=false;
+ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ function loadTag(node){
+   return new Promise((resolve,reject)=>{
+     node.onload=resolve;node.onerror=reject;document.head.append(node)
+   })
+ }
+ async function carryIntoRoom(href,transition){
+   const response=await fetch(href,{mode:'same-origin'});
+   if(!response.ok)throw Error('Room unavailable');
+   const content=new DOMParser().parseFromString(await response.text(),'text/html');
+   if(!content.querySelector('#room')||!content.querySelector('#desktop'))throw Error('Room missing');
+   const styles=[...content.head.querySelectorAll('link[rel=stylesheet]')].filter(s=>s.getAttribute('href')!=='sound.css');
+   const scripts=[...content.head.querySelectorAll('script[defer][src]')].map(el=>el.getAttribute('src')).filter(s=>!['sound.js','catalogue.js'].includes(s));
+   if(!scripts.length||!scripts.every(src=>/^[a-z0-9-]+\.js$/.test(src)))throw Error('Unexpected room scripts');
+   // Prepare styles without restyling the language picker. Only load this
+   // site's deferred scripts, in their original order, after the room exists.
+   await Promise.all(styles.map(el=>{el.media='not all';return loadTag(el)}));
+   await transition();
+   const startPath=location.pathname;
+   history.pushState(null,'',href);
+   addEventListener('popstate',()=>{if(location.pathname===startPath)location.reload()});
+   // WebKit can paint a frame before media='all' has activated the
+   // room sheets. Keep the final picker colour until layout is available.
+   const curtain=document.getElementById('picker-style');
+   curtain.textContent='html{background:#020913}body{display:none!important}';
+   for(const style of styles)style.media='all';
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   curtain.remove();
+   document.documentElement.lang=content.documentElement.lang;
+   document.title=content.title;
+   document.head.querySelector('meta[name=theme-color]').content='#071518';
+   document.head.querySelector('meta[name=viewport]').content=content.head.querySelector('meta[name=viewport]').content;
+   document.querySelectorAll('body > .view,body > header,body > main,body > footer').forEach(el=>el.remove());
+   content.body.querySelectorAll('script').forEach(el=>el.remove());
+   document.body.prepend(...content.body.children);
+   document.body.classList.remove('leaving');
+   window.POAudio.enterRoom();
+   const room=document.getElementById('room');
+   room.inert=true;
+   await Promise.all(scripts.map(src=>{
+     const node=document.createElement('script');node.async=false;node.src=src;return loadTag(node)
+   }));
+   if(!document.documentElement.classList.contains('ready'))throw Error('Room not ready');
+   room.inert=false;
+   window.scrollTo(0,0);
+ }
+ function choose(e){
+  const a=e.target.closest('a[data-lang]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0)return;
+  e.preventDefault();if(switching)return;
+  switching=true;
+  const href=a.href;
+  try{localStorage.setItem('po95v7.language',a.dataset.lang)}catch{}
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('still');
+  function transition(){
+    if(!still)document.body.classList.add('leaving');
+    return delay(still?0:375)
+  }
+  if(!window.POAudio?.carryMusic||!menu.includes(a)||returning||hash||!/^https?:$/.test(location.protocol)){
+    transition().then(()=>location.assign(href));return
+  }
+  const fallback=()=>{if(location.pathname===new URL(href).pathname)location.reload();else location.assign(href)};
+  const timeout=setTimeout(fallback,12000);
+  carryIntoRoom(href,transition).then(()=>{
+   clearTimeout(timeout);
+   document.removeEventListener('click',choose);
+   document.removeEventListener('keydown',moveChoice)
+  },()=>{clearTimeout(timeout);fallback()});
+ }
+ document.addEventListener('click',choose);
+ addEventListener('pageshow',()=>{switching=false;document.body.classList.remove('leaving')});
+
+})();
+</script></body></html>

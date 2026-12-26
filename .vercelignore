@@ -1,0 +1,17 @@
+public/
+node_modules/
+.vercel/
+.env*
+*.pem
+*.log
+*.sqlite*
+*.csv
+*.jsonl
+*.zip
+*.tar.gz
+*.pdf
+approved-cv/
+backup*/
+exports/
+test/
+README.md

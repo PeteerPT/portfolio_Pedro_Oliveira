@@ -1,0 +1,36 @@
+#music{--ink:#72fbd2;--wash:#07565b}
+#music[data-mood=noite]{--ink:#e8c1ff;--wash:#3f2766}
+#music[data-mood=chuva]{--ink:#97e3ff;--wash:#0e486a}
+#music[data-mood=bossa]{--ink:#ffe19b;--wash:#5c413a}
+#music[data-mood=arcade]{--ink:#ffbddd;--wash:#611a51}
+#music[data-mood=foco]{--ink:#b8caff;--wash:#233e67}
+#music .radio .player{background:linear-gradient(112deg,#061938,var(--wash));min-height:101px;gap:12px;padding:12px}
+#music .radio .player strong{color:var(--ink);font-size:19px}
+#music .radio .player>div:last-child{min-width:0;max-width:72%;z-index:1}
+#music .radio .player .record{flex-shrink:0}
+#music .radio .player .disc-meter{opacity:.3}
+#music .radio .player .disc-meter i{background:var(--ink)}
+#music .disc-filter{display:flex;align-items:center;gap:9px;font-size:14px;padding:0 3px}
+#music .disc-filter label{margin:0;white-space:nowrap;cursor:pointer}
+#music-category{background:white;color:#101424;border:2px inset white;border-radius:0;padding:4px 3px;flex:1;min-width:0;min-height:34px;font:inherit}
+#music .disc-count{font:700 14px Consolas,monospace;white-space:nowrap}
+#music .album button{gap:10px;padding:5px 8px;align-items:center}
+#music .album button[hidden]{display:none!important}
+#music .album button bdi{flex:1;min-width:0;line-height:1.15}
+#music .album button:focus-visible{outline:2px dashed #8585ff;outline-offset:-3px}
+#music .album button .genre{font:12px/1.1 Tahoma,Arial,sans-serif;letter-spacing:0;text-transform:none;border:none;color:#315b5e;padding:1px 3px;white-space:nowrap}
+#music .album button time{font:14px Consolas,monospace}
+#music .radio .album{flex:1 0 165px;min-height:145px}
+#music .radio p{margin:3px auto;font-size:13px}
+@container(max-width:440px){
+ #music .radio .player strong{font-size:16px}
+ #music .album button .genre{display:none}
+ #music .radio .player .disc-meter{opacity:.18}
+ #music .disc-filter{gap:6px;font-size:13px}
+ #music .disc-count{font-size:12px}
+ #music .radio .player{padding:9px;min-height:92px}
+ #music .radio .player .record{width:53px;height:53px}
+ #music .album button{min-height:41px;padding:4px 7px;gap:7px}
+}
+@media(max-height:600px){#music .radio .player{min-height:80px}}
+@media(max-width:350px){#music .disc-filter label{position:absolute;overflow:hidden;clip-path:inset(100%);width:1px;height:1px}}

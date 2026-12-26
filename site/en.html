@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<script>if(performance.getEntriesByType?.('navigation')[0]?.type==='reload'||(!performance.getEntriesByType?.('navigation').length&&performance.navigation?.type===1))location.replace('./')</script>
+<link rel="stylesheet" href="update.css"><script defer src="switch.js"></script>
+<script>// Preserve href="#perfil" as the no-script fallback while deferred scripts start.
+(()=>{let queued=null,ready=false;
+ function start(e){
+  if(ready||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const control=e.target.closest('#power,.rig');
+  if(!control)return;
+  queued=control;e.preventDefault();e.stopImmediatePropagation()
+ }
+ function finish(){
+  if(ready)return;
+  ready=true;document.removeEventListener('click',start,true);
+  if(queued&&!document.getElementById('room')?.hidden)document.getElementById('power')?.click()
+ }
+ document.addEventListener('click',start,true);
+ document.addEventListener('DOMContentLoaded',finish,{once:true});
+ setTimeout(finish,4200)
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071518">
+<meta name="robots" content="noindex,nofollow">
+<title>Pedro Oliveira · Systems and Infrastructure</title>
+<link rel="icon" href="pc.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="edition.css">
+<link rel="stylesheet" href="arcade.css">
+<script src="scene.js" defer></script>
+<link rel="stylesheet" href="inventario.css">
+
+<script src="arcade.js" defer></script>
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="rede.css">
+<link rel="stylesheet" href="v3.css">
+<script src="games.js" defer></script>
+
+<link rel="stylesheet" href="content.css"><link rel="stylesheet" href="edition4.css">
+<script src="contact.js" defer></script>
+<link rel="stylesheet" href="classic.css"><link rel="stylesheet" href="scenery.css"><link rel="stylesheet" href="session.css"><link rel="stylesheet" href="sound.css">
+<script src="classic.js" defer></script><script src="scenery.js" defer></script><script src="catalogue.js" defer></script><script src="sound.js" defer></script><link rel="stylesheet" href="premio.css"><script src="premio.js" defer></script><script src="os.js" defer></script>
+<link rel="stylesheet" href="disc.css"><link rel="stylesheet" href="pontos.css">
+<script src="disc.js" defer></script><script src="pontos.js" defer></script>
+<link rel="stylesheet" href="roomcredits.css"><script defer src="roomcredits.js"></script><link rel="stylesheet" href="score.css"><script defer src="score.js"></script></head>
+<body>
+<header id="room" aria-label="Pedro Oliveira’s computer">
+  <div class="rig">
+    <picture>
+      <img src="office.webp" alt="" fetchpriority="high">
+    </picture>
+    <span class="led"></span>
+  </div>
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <nav id="spots" aria-label="Explore the room" hidden>
+    <button id="spot-lamp" type="button" aria-pressed="true"><i></i><span></span></button>
+    <button id="spot-books" type="button" aria-haspopup="dialog"><i></i><span></span></button>
+    <button id="spot-coffee" type="button" aria-haspopup="dialog"><i></i><span></span></button>
+  </nav>
+  <div id="standby">
+    <div class="intro-name">
+      <h1><img src="nome.svg" alt="Pedro Oliveira"></h1>
+      <p>Systems &amp; Infrastructure</p>
+    </div>
+    <a id="power" href="#perfil"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.5 5.4a9 9 0 1 0 11 0"/></svg>Power on</a>
+  </div>
+  <div class="top">
+    <div class="brand"><svg viewBox="0 0 28 24" fill="currentColor" aria-hidden="true"><path d="M0 1h5l8 10-8 10H0l8-10zM13 18h15v4H13z"/></svg> PO<span>95</span></div>
+    <a class="language" href="index.html" aria-label="Language">EN <span>▾</span></a><div class="extras">
+      <button class="audio" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="waves" d="M17 8q4 4 0 8m3-11q6 7 0 14"/></svg><span>Sound off</span></button>
+      <button id="pause" aria-label="Pause camera" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14m8-14v14" stroke-width="3"/><path d="M7 4v16l12-8z"/></svg></button>
+      <button id="full" aria-label="Full screen" aria-pressed="false" title="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button>
+    </div>
+  </div>
+  <div class="bottom">
+    <a href="#creditos"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v1"/></svg>Credits</a>
+    <a href="#curriculo" id="cvdirect">CV</a><a href="#perfil" id="skip"><span class="skiptxt">Skip boot</span><span aria-hidden="true">→</span></a>
+  </div>
+</header>
+<div class="sequence" id="bios" hidden>
+  <div class="post">
+    <div class="post-top"><div><b>PO BIOS</b><br><span class="processor">80486 · 66 MHz</span></div><div class="chip" aria-hidden="true">PO<br>95</div></div>
+    <div class="devices" aria-hidden="true"><span>Memory test <output id="ram">0</output> KB <em>OK</em></span>
+      <span>Primary disk<span class="diskid"> &nbsp; C:&#92;PO95 &nbsp; </span><em>OK</em></span>
+      <span>Keyboard and mouse <em>OK</em></span><span>PORTFOLIO.EXE &nbsp; <em>OK</em></span></div>
+    <div class="choices" aria-label="Boot options">
+      <h2>Boot options</h2>
+      <button data-boot="login" class="selected"><span>01</span>Start Windows 95</button>
+      <button data-boot="leve"><span>02</span>Light mode · content only</button>
+      <button data-boot="term"><span>03</span>MS-DOS · command line</button>
+      <p id="countdown"></p>
+      <div class="countbar"><i></i></div>
+    </div>
+    <div class="post-bottom"><span>↑ ↓ Select &nbsp; Enter Start</span><button id="fast">Skip →</button></div>
+  </div>
+</div>
+<div id="boot" hidden role="status">
+  <div><img src="po95.svg" alt=""><strong>PO<span>95</span></strong><p>Loading desktop…</p></div><button id="skipWindows">Skip →</button>
+  <i></i>
+</div>
+<section class="sequence" id="login" aria-labelledby="welcome" hidden>
+  <div class="login-panel">
+    <div class="title"><img src="po95.svg" alt=""><strong id="welcome">Log on to Windows 95</strong><button class="raised" id="exitLogin" aria-label="Back to the computer">×</button></div>
+    <div class="login-body">
+      <img src="pedro.webp" alt="Illustration of Pedro at his computer">
+      <div><h2>Welcome!</h2><p>Choose what to open in this guest session.</p>
+      <div class="login-line">User <strong class="inset"><span>Pedro Oliveira</span></strong></div></div>
+    </div>
+    <div class="login-options">
+      <a href="#perfil" id="enter" class="raised"><img src="pc.svg" alt="">Open portfolio</a>
+      <a href="#curriculo" class="raised"><img src="cv.svg" alt="">CV</a>
+      <a href="#desktop" class="raised">Desktop</a>
+    </div>
+  </div>
+</section>
+<section class="sequence" id="gag" hidden aria-label="Shut down sequence">
+  <div class="post"><div class="post-top"><b>Pedro OS · Shut down</b><small id="round"></small></div>
+  <div class="goodnight" aria-hidden="true"><img src="po95.svg" alt=""><b>Shutting down Windows…</b><div><i></i></div></div><div id="gagtext" aria-live="off"></div>
+  <div id="gagactions"><button id="reboot">Restart</button><button id="reallyOff">Power off now</button></div></div>
+</section>
+<main id="desktop" aria-label="Desktop">
+  <nav id="shortcuts" aria-label="Programs"></nav>
+  <div id="windows">
+    <section id="portfolio" class="window">
+      <div class="routebar online"><button class="raised" id="previousPage" aria-label="Previous page" title="Back">←</button><a href="#perfil" id="upDir" class="raised" aria-label="Up one folder" title="Up one folder">↑</a><div class="inset"><img src="folder.svg" alt=""><span id="filepath"></span></div><a class="raised" id="lightview" href="leve-en.html">Light mode</a></div>
+      <div class="profile-layout">
+        <nav class="tabs" aria-label="Portfolio">
+  <a href="#perfil"><img src="pc.svg" alt="">Profile</a>
+  <a href="#percurso"><img src="note.svg" alt="">Career</a>
+  <a href="#projetos"><img src="folder.svg" alt="">Projects</a>
+  <a href="#competencias" aria-label="Skills"><img src="term.svg" alt=""><span class="long">Skills</span><span class="short">Skills</span></a>
+  <a href="#curriculo"><img src="cv.svg" alt=""><span class="long">CV</span><span class="short">CV</span></a>
+  <a href="#contacto"><img src="mail.svg" alt="">Contact</a>
+</nav>
+<div class="pages inset">
+  <article id="perfil">
+    <div class="portrait">
+      <div><small>LEIRIA &nbsp; / &nbsp; PORTUGAL</small><h2>Pedro Oliveira</h2><h3>Systems and Infrastructure Technician</h3></div>
+      <img src="pedro.webp" alt="Illustration of Pedro at his computer">
+    </div>
+    <p class="intro">I have around six years of experience in IT support, from level 1 to level 3. At RedFénix I administer Windows systems, maintain networks and build tools for the technical team.</p>
+    <div class="quick">
+      <a class="raised" href="#percurso"><img src="note.svg" alt="">Experience</a>
+      <a class="raised" href="#projetos"><img src="folder.svg" alt="">Projects</a>
+      <a class="raised" href="#curriculo"><img src="cv.svg" alt="">CV</a>
+    </div>
+    <div class="rule">On the job</div>
+    <p>I review logs, test hypotheses and propose options. I implement the solution, document the steps and train the people who will use it. When a task comes up repeatedly, I look for ways to automate it.</p>
+    <div class="focuslinks">
+      <a href="#media"><img src="media.svg" alt=""><span><strong>Media Manager</strong><small>USB drive management</small></span></a>
+      <a href="#hitori"><img src="diag.svg" alt=""><span><strong>Hitori</strong><small>Windows diagnostics</small></span></a>
+    </div>
+    <div class="links"><a href="#competencias">Skills</a><a href="#formacao">Education and languages</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/pedro-oliveira-666a40356/">LinkedIn ↗</a></div>
+  </article>
+  <article id="percurso">
+    <h2>Work experience</h2>
+    <div class="timeline">
+      <div class="job"><small>Aug 2026 – present</small><h3>RedFénix</h3><b>Systems and Infrastructure Technician</b>
+        <p>I provide L1–L3 support to businesses on site and remotely via AnyDesk, TeamViewer and RDP. I maintain production Windows servers and Hyper-V virtual machines and manage accounts, groups, permissions and Group Policy in Active Directory.</p>
+        <details><summary>Servers, storage and on-site support</summary><ul>
+          <li>I install and maintain Synology and QNAP NAS systems. I configure RAID, user accounts, file shares, remote access and backups.</li>
+          <li>I resolve business email and synchronisation issues in Microsoft 365, Exchange, Outlook and OneDrive.</li>
+          <li>I maintain racks, network equipment, Wi-Fi and UPS units. I check IP addressing, DHCP and VPN connections.</li>
+          <li>I set up Windows workstations, drivers and applications. I support ZoneSoft point-of-sale systems, receipt printers and barcode scanners. I also have some experience with Eticadata.</li>
+          <li>I develop diagnostic and automation tools, document procedures and train users.</li>
+        </ul></details>
+        <a href="#media">A tool we built together →</a>
+      </div>
+      <div class="job"><small>Sep 2025 – Aug 2026</small><h3>Valgrupo</h3><b>IT Technician</b>
+        <p>I provided internal L1–L3 support across several sites. I worked with Windows 10 LTSC and Windows 11 Pro. I managed Acronis backups and tested restores for servers and workstations.</p>
+        <details><summary>Domain, access and devices</summary><ul>
+          <li>I joined computers to the domain and managed users, groups and permissions in Active Directory. I worked with Hyper-V virtual machines.</li>
+          <li>I managed Microsoft 365 and Exchange accounts and supported MEO and Altice email services. I configured VPNs and assisted users via AnyDesk and RustDesk.</li>
+          <li>I helped manage company SIM cards, GSM access controls, SmartPSS video surveillance and time clocks running iTime and iAccess.</li>
+          <li>I documented procedures and coordinated work with suppliers.</li>
+        </ul></details>
+      </div>
+      <div class="job"><small>Jun 2020 – Mar 2025</small><h3>Armed Forces · Army</h3><b>Deputy Commander, Support Platoon (PELAP) and IT support</b>
+        <p>I coordinated teams and equipment. I provided L1 and L2 support on site, by phone, by email and via TeamViewer. I wrote guides for colleagues who needed to repeat procedures.</p>
+        <details><summary>Maintenance, repairs and networks</summary><ul>
+          <li>I built and repaired computers. I diagnosed faults in memory, drives, power supplies, boards and cooling systems. I used a multimeter and performed basic soldering and microsoldering.</li>
+          <li>I installed Windows, drivers and profiles. I joined computers to the domain and configured local and network printers, including multifunction and dot matrix models.</li>
+          <li>I checked connectivity with ping and inspected network cables and ports.</li>
+        </ul></details>
+        <a href="#logistica">From organising equipment to writing guides →</a>
+      </div>
+    </div>
+    <div class="links"><a href="#formacao">Education and languages</a><a href="#curriculo">CV</a></div>
+  </article>
+  <article id="projetos">
+    <h2>Projects</h2>
+    <div class="focuslinks feature">
+      <a href="#media"><img src="media.svg" alt=""><span><strong>Media Manager</strong><small>C# and .NET 10 · Team project</small></span></a>
+      <a href="#hitori"><img src="diag.svg" alt=""><span><strong>Hitori</strong><small>Windows · Lab project</small></span></a>
+    </div>
+    <div class="rule">Project folders</div>
+    <div class="directory folders">
+      <a href="#sistemas"><img src="term.svg" alt=""><span><strong>Systems and automation</strong><small>IT tools, diagnostics and application control</small></span></a>
+      <a href="#infraestrutura"><img src="rede.svg" alt=""><span><strong>Infrastructure and support</strong><small>School computers, storage and recovery</small></span></a>
+      <a href="#logistica"><img src="inventario.svg" alt=""><span><strong>Logistics and leadership</strong><small>Technical documentation, team coordination and interactive inventory</small></span></a>
+      <a href="#software"><img src="pc.svg" alt=""><span><strong>Software and web development</strong><small>YOH, websites, catalogues and applications in JavaScript and Java</small></span></a>
+    </div>
+  </article>
+  <article id="sistemas" data-tab="projetos">
+    <a class="parent" href="#projetos">↑ Projects</a>
+    <h2>Systems and automation</h2>
+    <div class="directory folders">
+      <a href="#media"><img src="media.svg" alt=""><span><strong>Media Manager</strong><small>A single catalogue for preparing multiple USB drives and external disks</small></span></a>
+      <a href="#hitori"><img src="diag.svg" alt=""><span><strong>Hitori</strong><small>More than ten diagnostic tools in one place</small></span></a>
+    </div>
+    <h3>Application management and restrictions</h3><b>Deployment and training</b>
+    <p>A system already running Kaspersky needed stronger parental controls. I built and deployed an additional tool to block selected applications. I documented the rules and showed the user how to apply the restrictions.</p>
+    <h3>Technical support scripts</h3><b>PowerShell, Batch and CMD</b>
+    <p>When a script fails, I review logs, check permissions and test individual steps. I adapt commands to the task, fix errors and document how to run the procedure again.</p>
+    <a href="#infraestrutura">See infrastructure work →</a>
+  </article>
+  <article id="media" data-tab="projetos">
+    <a class="parent" href="#sistemas">↑ Systems and automation</a>
+    <div class="case"><img src="media.svg" alt=""><div><h2>Media Manager</h2><b>Network synchronisation for IT tools</b></div></div>
+    <p>Before a service call, manually updating tools on multiple USB drives and disks meant checking each one individually. I proposed preparing them from a shared catalogue.</p>
+    <h3>From idea to application</h3>
+    <p>I developed the tool with colleagues at RedFénix. We moved from a Python prototype to a Windows application built with C#, .NET 10 and WPF. Norlogic is the development brand.</p>
+    <ol class="steps"><li><strong>Maintain the catalogue.</strong> We brought together utilities, installers and ISO images. WinGet helps update supported packages. We update ISO images manually.</li>
+      <li><strong>Choose destinations.</strong> The technician selects USB drives or external disks and a folder on each one.</li>
+      <li><strong>Organise the files.</strong> The application sorts portable tools, installers, ISO images and other files directly in the selected folder.</li></ol>
+    <div class="scope"><strong>From the shared folder to the USB drive</strong>We installed Media Manager on the server. From any computer with access to the shared folder, a technician can sync a USB drive with the central catalogue. The application automatically updates supported tools and keeps other files on the drive intact.</div>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/feed/update/urn:li:activity:7541237071571550210/">View three demo screenshots ↗</a><a href="#hitori">Hitori →</a></div>
+  </article>
+  <article id="hitori" data-tab="projetos">
+    <a class="parent" href="#sistemas">↑ Systems and automation</a>
+    <div class="case"><img src="diag.svg" alt=""><div><h2>Hitori</h2><b>Windows diagnostics and maintenance · Lab project</b></div></div>
+    <p>Finding out why a computer is slow often means comparing information from several tools. I brought more than ten utilities together so I could run combined checks in one place.</p>
+    <h3>Reading the results</h3>
+    <p>The application groups readings for hardware, sensors, RAM, GPU, storage and security. If a sensor cannot provide a reading, the status appears as unknown. This distinguishes missing data from a normal reading.</p>
+    <div class="scope"><strong>Diagnostics in the lab</strong>I used Hitori on physical computers with different amounts of memory and processing power. It worked on the machines I tested and helped me pinpoint problems by comparing readings on one screen.</div>
+    <div class="links"><a href="#media">Media Manager</a><a href="#projetos">All folders</a></div>
+  </article>
+  <article id="infraestrutura" data-tab="projetos">
+    <a class="parent" href="#projetos">↑ Projects</a>
+    <h2>Infrastructure and support</h2>
+    <h3>School workstation deployment</h3><b>More than 12 computers configured</b>
+    <p>A school needed a consistent desktop environment that could be reset between users. I prepared the computers, installed the operating system and applications, and configured policies and Shadow software to manage and restore the environment.</p>
+    <h3>Backup and recovery</h3><b>Valgrupo · Acronis</b>
+    <p>I managed backups for servers and workstations. I tested restores to check we could recover the data from those backups.</p>
+    <h3>File sharing and access</h3><b>RedFénix · Synology and QNAP</b>
+    <p>I install and maintain NAS systems. I configure RAID storage, file shares and user permissions. I also handle remote access and backups.</p>
+    <a href="#competencias">See technical skills →</a>
+  </article>
+  <article id="logistica" data-tab="projetos">
+    <a class="parent" href="#projetos">↑ Projects</a>
+    <h2>Logistics and leadership</h2>
+    <h3>Documentation for the IT team</h3><b>Reorganisation in progress</b>
+    <p>Scattered instructions make it harder for technicians to find the right information on site. I’m reorganising documentation on access, networks and configurations and proposing a common structure for technical guides. I’m also reviewing which repetitive steps I can automate.</p>
+    <h3>Coordinating equipment and teams</h3><b>Army · Support Platoon</b>
+    <p>In the supply and transport section, I had to learn the technical procedures and reset priorities to work through a backlog of requests. I wrote instructions that the whole team could refer to when taking over these tasks.</p>
+    <h3>From the warehouse to Excel</h3><b>2022 · Demo with fictional data</b>
+    <p>How do you find an item and know when to order more? This inventory demo combines a 2D map with a stock movement form. Try taking an item out, checking the alerts and generating a report to open in Excel.</p>
+    <div class="online"><a href="#inventario" class="raised"><img src="inventario.svg" alt="">Open inventory</a></div>
+  </article>
+  <article id="software" data-tab="projetos">
+    <a class="parent" href="#projetos">↑ Projects</a>
+    <h2>Software and web development</h2>
+    <h3>YOH</h3><b>Prototype and questionnaire · Public demos</b>
+    <p>I helped develop two ways to explore the YOH concept. One shows how to navigate records and sessions. The other captures product decisions on the device itself.</p>
+    <div class="projectPair">
+      <div class="sample"><a target="_blank" rel="noopener noreferrer" href="https://peteerpt.github.io/yoh-app-demo/"><img src="projetos/yoh.webp" loading="lazy" decoding="async" width="880" height="603" alt="YOH prototype home screen with shortcuts to records and sessions"><strong>Explore the prototype ↗</strong></a><p>The application uses fictional data held in memory and sample photos. You can try the interface without creating an account. It is not intended for clinical use.</p><small>Demo in Portuguese</small></div>
+      <div class="sample"><a target="_blank" rel="noopener noreferrer" href="https://peteerpt.github.io/yoh-questionario/"><img src="projetos/survey.webp" loading="lazy" decoding="async" width="880" height="603" alt="YOH questionnaire home screen with the option to generate a PDF"><strong>View the questionnaire ↗</strong></a><p>Answers stay in the browser. The user decides when to generate a PDF and whether to share it. The questionnaire does not ask for personal or clinical data.</p><small>Demo in Portuguese</small></div>
+    </div>
+    <h3 class="subhead">Websites and catalogues</h3><b>Collaborative work</b>
+    <p>I helped develop a corporate website in the construction and technology sector. On e-commerce projects, I worked with OutSystems and Shopify to set up stores, customise themes and organise products and collections.</p>
+    <p>For a pet supplies store, I organised navigation between categories, promotions and customer support. The page included a featured products carousel, vouchers, opening hours, a map and a contact form.</p>
+    <h3 class="subhead">Interactive 3D portfolio</h3><b>Personal project · Modelling and development</b>
+    <p>I started with a website built in HTML and CSS. For the interactive version, I modelled a computer in Blender and built a 1990s desktop using React, Three.js and WebGL. Visitors can open programs and even find out what happens when they turn the machine off.</p>
+    <p>In this version the 3D scene and the HTML windows work independently. Visitors can still use the portfolio if their browser cannot display the model.</p>
+    <div class="links"><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/portfolioss">HTML and CSS version ↗</a><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/feed/update/urn:li:activity:7348984412346138624/">3D presentation ↗</a><a href="#jogos" class="online">Open games</a></div>
+    <h3 class="subhead">From catalogue to cart</h3><b>Training exercises · Two independent projects</b>
+    <div class="projectPair">
+      <div class="sample"><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/alura-books"><img src="projetos/alura.svg" loading="lazy" decoding="async" width="880" height="541" alt="Book selection"><strong>AluraBooks ↗</strong></a><p>I built the catalogue for different screen sizes using Grid, Flexbox and a Swiper carousel.</p><small>HTML and CSS · GitHub</small></div>
+      <div class="sample"><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/carrinho-compras"><img src="projetos/cart.svg" loading="lazy" decoding="async" width="880" height="541" alt="Shopping cart"><strong>Shopping cart ↗</strong></a><p>The application checks the quantity, calculates each item's subtotal and updates the total without reloading the page.</p><small>JavaScript · GitHub</small></div>
+    </div>
+    <div class="rule">More exercises</div>
+    <div class="directory folders"><a href="#estudos"><img src="folder.svg" alt=""><span><strong>Training projects</strong><small>11 public exercises in web development, JavaScript and Java</small></span></a></div>
+  </article>
+  <article id="estudos" data-tab="projetos">
+    <a class="parent" href="#software">↑ Software and web development</a>
+    <h2>Training projects</h2>
+    <p>Programming and interface exercises. Each link opens the relevant GitHub repository.</p>
+    <h3>Web interfaces and applications</h3>
+    <ul class="sources">
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/alura-books">AluraBooks ↗</a>Responsive catalogue using Grid, Flexbox and a Swiper carousel.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/site-alura">Alura Plus ↗</a>A subscription page built in HTML and CSS.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/aluguel-filme">AluGames ↗</a>Switch between renting and returning a game.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/ingresso-filme">e-Ticket ↗</a>Simulated ticket purchases and availability tracking.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/carrinho-compras">Shopping cart ↗</a>Quantities, subtotals and the purchase total.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/Jogo-do-numero-secreto">Secret number ↗</a>Spoken hints and an attempt counter.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/amigo-secreto">Secret Santa ↗</a>Participant validation and a circular draw.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/sorteador-numeros">Number picker ↗</a>Unique values within a range.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/Dia-da-Semana">Day of the week ↗</a>Weekdays and weekends read aloud.</li>
+    </ul>
+    <h3>Java</h3><ul class="sources">
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/desafiojava-alura">Bank account ↗</a>Check a balance and simulate transfers.</li>
+      <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT/projetojava-filmes">Films ↗</a>An introduction to film ratings.</li>
+    </ul>
+  </article>
+  <article id="competencias">
+    <h2>Technical skills</h2>
+    <div class="skills">
+      <div><h3>Systems administration</h3><p>Maintenance and configuration of existing Windows servers and Hyper-V virtual machines. Domain administration, user accounts, groups, permissions, folders and Group Policy Objects in Active Directory.</p><a href="#percurso">Professional experience →</a></div>
+      <div><h3>Storage and recovery</h3><p>Synology and QNAP NAS systems, RAID, file sharing and remote access. Acronis backups and restore tests for servers and workstations.</p><a href="#infraestrutura">Infrastructure work →</a></div>
+      <div><h3>Automation and diagnostics</h3><p>Writing, adapting and testing PowerShell, Batch and CMD scripts. Troubleshooting using logs, service status, permissions and connectivity checks.</p><a href="#sistemas">IT tools →</a></div>
+      <div><h3>Networks and communications</h3><p>TCP/IP, DHCP, Wi-Fi and VPN. Installation and maintenance of cabling, switches, routers, racks and UPS units. Accounts, email and synchronisation in Microsoft 365, Exchange, Outlook and OneDrive.</p></div>
+      <div><h3>User support</h3><p>On-site and remote L1–L3 support via RDP, AnyDesk, TeamViewer and RustDesk. Hardware, printer and peripheral repairs. ZoneSoft point-of-sale systems, some exposure to Eticadata and SmartPSS video surveillance.</p></div>
+      <div><h3>Development</h3><p>Windows tools in C#, .NET 10 and WPF, prototypes in Python and interfaces in JavaScript, React, Three.js and WebGL. I also work with SQL, SharePoint and Excel.</p><a href="#software">Software and web →</a></div>
+      <div><h3>Documentation and training</h3><p>Technical guides for teams, user training, procedure handovers and coordination with suppliers.</p><a href="#logistica">Organisation and leadership →</a></div>
+    </div>
+    <a class="raised" href="#formacao">Education and languages</a>
+  </article>
+  <article id="formacao" data-tab="competencias">
+    <a class="parent" href="#competencias">↑ Skills</a>
+    <h2>Education and languages</h2>
+    <h3>Higher education in Systems Analysis and Development</h3>
+    <b>Universidade Nove de Julho (Uninove) · Brazil</b>
+    <p>Programming logic, data structures, databases, software engineering and web development.</p>
+    <h3>Alura · 2025</h3><p>Object-oriented programming in Java, JavaScript, HTML, CSS, Git and GitHub.</p>
+    <h3>OutSystems · 2024</h3><p>Reactive Web application development.</p>
+    <dl><dt>Portuguese</dt><dd>Fluent</dd><dt>English</dt><dd>C1 · self-assessed</dd><dt>Spanish</dt><dd>B2</dd><dt>French</dt><dd>A1</dd></dl>
+    <a href="#estudos">Explore training projects →</a>
+  </article>
+  <article id="curriculo">
+    <h2>CV</h2>
+    <div class="printer">
+      <picture><source media="(prefers-reduced-motion: reduce)" srcset="cv.svg"><img src="printer.svg" alt=""></picture>
+      <div><h3>Pedro Oliveira</h3><b>Systems and Infrastructure Technician</b></div>
+    </div>
+    <div class="directory folders cvlist"><div class="cv-row"><p>The PDF résumé is available on request.</p><a class="document" href="https://www.linkedin.com/in/pedro-oliveira-666a40356/" target="_blank" rel="noopener noreferrer"><strong>Request it on LinkedIn</strong></a></div></div><div class="links"><a href="#percurso">View experience</a><a href="#competencias">Skills</a><a href="#contacto">Contact</a></div>
+  </article>
+  <article id="contacto">
+    <h2>Contact</h2>
+    <div class="links social"><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/pedro-oliveira-666a40356/">LinkedIn ↗</a><a target="_blank" rel="noopener noreferrer" href="https://github.com/PeteerPT">GitHub ↗</a><a href="#curriculo">CV</a></div>
+    <form id="messageForm" hidden method="post" action="/api/contacto">
+      <div class="compose"><img src="mail.svg" alt="">New message <span>To &nbsp; Pedro Oliveira</span></div>
+      <div class="envelope">
+        <label>Name<input name="name" class="inset" autocomplete="name" maxlength="80" required></label>
+        <label>Your email<input name="email" type="email" class="inset" autocomplete="email" maxlength="200" required></label>
+        <label>Company (optional)<input name="company" class="inset" autocomplete="organization" maxlength="100"></label>
+        <label>Subject<input name="subject" class="inset" maxlength="120" required></label>
+        <label class="body">Message<textarea name="message" rows="4" class="inset" placeholder="Write your message here…" maxlength="3000" required></textarea></label>
+        <input hidden name="website" autocomplete="off" tabindex="-1">
+        <div class="send"><button class="raised" type="submit" disabled><img src="mail.svg" alt="">Send</button><small id="sendInfo">Sending is unavailable. You can reach me on LinkedIn.</small></div>
+        <div id="feedback" role="status" aria-live="polite"></div>
+      </div>
+    </form>
+    <p id="noMail">To reach me without JavaScript, use LinkedIn.</p>
+  </article>
+<article id="creditos">
+            <h2>Credits</h2>
+            <div class="roll">
+              <img src="po95.svg" alt="">
+              <h3>Pedro Oliveira</h3><p>Portfolio and interactive computer concept</p>
+              <h3>Desktop</h3><p>Inspired by Windows 95. The windows use HTML and CSS. JavaScript handles clicks, keyboard input and touch.</p>
+              <h3>3D office</h3><p>Geometry, lighting and textures in Blender. JavaScript controls the desk lamp. GLSL shaders calculate the lighting in real time using WebGL.</p>
+              <h3>Music and sound</h3><p>30 lo-fi instrumentals across six categories, created for PO95 using Sound. Computer effects in Web Audio.</p>
+              <h3>Windowed games</h3><p>Independent project, unaffiliated with Microsoft or Mojang. External titles belong to their respective owners.</p>
+              <details class="licenses"><summary>Licences and third-party assets</summary><p><a href="https://sketchfab.com/3d-models/office-props-pack-260ff7a37a674505903708a0dc513e7e" target="_blank" rel="noopener noreferrer">Office Props Pack</a> by seenoise, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Modified 3D assets.</p><p>Dictionaries and licences · <a href="lex-pt.js" target="_blank" rel="noopener noreferrer">PT</a> · <a href="lex-en.js" target="_blank" rel="noopener noreferrer">EN</a> · <a href="lex-fr.js" target="_blank" rel="noopener noreferrer">FR</a> · <a href="lex-es.js" target="_blank" rel="noopener noreferrer">ES</a></p></details>
+              <p>Thanks for visiting. Have you tried shutting down?</p>
+            </div>
+            <a href="#perfil">View portfolio →</a>
+          </article>
+        </div>
+      </div>
+      <div class="status inset">Pedro Oliveira · Portfolio</div>
+    </section>
+    <section class="window" id="inventario" hidden></section>
+    <section class="window" id="snake" hidden></section><section class="window" id="mines" hidden></section>
+<section class="window" id="arcade" hidden></section>
+    <section class="window" id="computer" hidden>
+      <div class="files inset">
+        <h2>My Computer</h2>
+        <div class="directory">
+          <a href="#perfil"><img src="folder.svg" alt=""><span><strong>Pedro (C:)</strong><small>Profile and experience</small></span></a>
+          <a href="#projetos"><img src="folder.svg" alt=""><span><strong>Projects (D:)</strong><small>Four project folders</small></span></a>
+          <a href="#curriculo"><img src="cv.svg" alt=""><span><strong>Printer</strong><small>CV on request</small></span></a>
+          <a href="#music"><img src="music.svg" alt=""><span><strong>Audio CD</strong><small>Player and playlist</small></span></a>
+          <a href="#arcade"><img src="arcade.svg" alt=""><span><strong>Word games</strong><small>Local games</small></span></a>
+          <a href="#jogos"><img src="arcade.svg" alt=""><span><strong>Games</strong><small>Local and external games</small></span></a>
+        </div>
+      </div>
+    </section>
+    <section class="window" id="jogos" hidden>
+  <div class="game-catalog inset">
+    <div class="game-path"><img src="folder.svg" alt=""> C:\Pedro\Games</div>
+    <div class="game-intro">
+      <img src="arcade.svg" alt="">
+      <div><h2>Games</h2><p>Choose a game to open it in a window.</p></div>
+    </div>
+    <nav aria-label="Available games">
+      <a href="#snake"><img src="snake.svg" alt=""><span>Snake<small>Arcade · Offline</small></span></a>
+      <a href="#mines"><img src="mines.svg" alt=""><span>Minefield<small>Logic · Offline</small></span></a>
+      <a href="#doom"><span class="game-symbol gs-action" aria-hidden="true"></span><span>DOOM<small>Private edition</small></span></a>
+      <a href="#trail"><span class="game-symbol gs-trail" aria-hidden="true"></span><span>The Oregon Trail<small>Private edition</small></span></a>
+      <a href="#scrabble"><span class="game-symbol gs-letters" aria-hidden="true">A</span><span>Scrabble<small>Private edition</small></span></a>
+      <a href="#minecraft"><span class="game-symbol gs-block" aria-hidden="true"></span><span>Minecraft Classic<small>Private edition</small></span></a>
+      <a href="#wordle"><span class="game-symbol gs-guess" aria-hidden="true">?</span><span>Word Guess<small>Private edition</small></span></a>
+      <a href="#arcade"><img src="arcade.svg" alt=""><span>Word games<small>English · Offline</small></span></a>
+    </nav>
+    <p class="game-note">Choose Snake, Minesweeper or Word games. Other titles are unavailable in this edition.</p>
+  </div>
+  <div class="status inset">8 shortcuts</div>
+</section>
+<section class="window game" id="doom" hidden></section>
+<section class="window game" id="trail" hidden></section>
+<section class="window game" id="scrabble" hidden></section>
+<section class="window game" id="minecraft" hidden></section>
+<section class="window game" id="wordle" hidden></section>
+<section class="window" id="rede" hidden>
+  <form class="network inset" novalidate>
+    <h2>Subnet calculator</h2>
+    <label for="cidr">IPv4 address / CIDR prefix</label>
+    <div class="ip-entry">
+      <input class="inset" id="cidr" value="192.168.10.42/27" placeholder="192.168.10.42/27" aria-describedby="ip-hint ip-status" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+      <button class="raised" type="submit">Calculate</button>
+    </div>
+    <div class="ip-examples" role="group" aria-label="Sample subnets">
+      <span>Examples</span>
+      <button class="raised" type="button" data-ip="192.168.1.10/24">/24</button>
+      <button class="raised" type="button" data-ip="192.168.10.42/27">/27</button>
+      <button class="raised" type="button" data-ip="10.0.0.4/31">/31</button>
+      <button class="raised" type="button" data-ip="10.0.0.7/32">/32</button>
+    </div>
+    <div id="ip-status" role="status" aria-atomic="true"></div>
+    <div id="result">
+      <div class="ip-bits" aria-hidden="true"></div>
+      <div id="ip-legend"></div>
+      <dl>
+        <dt>Network</dt><dd id="ip-network"></dd>
+        <dt>Subnet mask</dt><dd id="ip-mask"></dd>
+        <dt>Broadcast</dt><dd id="ip-broadcast"></dd>
+        <dt>Usable range</dt><dd id="ip-range"></dd>
+        <dt>Usable addresses</dt><dd id="ip-count"></dd>
+      </dl>
+    </div>
+    <p id="ip-hint">Enter the network bits after the slash (0 to 32).</p>
+  </form>
+</section>
+<section class="window" id="calc" hidden>
+      <output class="inset" aria-live="polite">0</output><div class="keys"></div>
+    </section>
+    <section class="window" id="note" hidden>
+      <textarea class="inset" aria-label="Notes" placeholder="Write here…" maxlength="16000"></textarea>
+      <div class="status inset">Session notes</div>
+    </section>
+    <section class="window" id="term" hidden>
+      <div class="console inset"><div role="log">Pedro OS 95 [version 1.0]
+Type help to list commands.</div>
+      <form><label for="cmd">C:\&gt;</label><input id="cmd" autocapitalize="off" autocomplete="off" spellcheck="false" maxlength="120" aria-label="Command"></form></div>
+    </section>
+    <section class="window" id="paint" hidden>
+ <div class="brushes">
+  <select id="instrument" aria-label="Tool" class="inset">
+   <option value="brush">Brush</option><option value="line">Line</option><option value="rect">Rectangle</option><option value="ellipse">Ellipse</option><option value="fill">Fill bucket</option><option value="pick">Eyedropper</option><option value="fullrect">Filled rectangle</option><option value="fullellipse">Filled ellipse</option><option value="rubber">Eraser</option>
+  </select>
+  <input type="range" min="1" max="40" value="5" aria-label="Width" id="sizePaint"><output id="sizeOutput" for="sizePaint">5 px</output>
+ </div>
+ <div class="colours"><div class="palette"></div><input type="color" value="#10131b" aria-label="Custom colour" id="custom"></div>
+ <div class="easel inset"><canvas width="640" height="420" aria-label="Drawing canvas"></canvas></div>
+ <div class="actions"><button id="undo" class="raised">Undo</button><button id="redo" class="raised">Redo</button><button id="clear" class="raised">Clear</button><a id="save" download="Pedro95.png" class="raised" href="#">Save PNG</a></div>
+</section>
+<section class="window" id="music" hidden>
+ <div class="radio">
+  <div class="player inset"><div aria-hidden="true" class="disc-meter"><i style="--v:25%;--d:0.42s"></i><i style="--v:48%;--d:0.53s"></i><i style="--v:29%;--d:0.63s"></i><i style="--v:60%;--d:0.74s"></i><i style="--v:95%;--d:0.84s"></i><i style="--v:85%;--d:0.47s"></i><i style="--v:41%;--d:0.58s"></i><i style="--v:38%;--d:0.68s"></i><i style="--v:77%;--d:0.79s"></i><i style="--v:49%;--d:0.42s"></i><i style="--v:68%;--d:0.53s"></i><i style="--v:31%;--d:0.63s"></i><i style="--v:76%;--d:0.74s"></i><i style="--v:57%;--d:0.84s"></i><i style="--v:51%;--d:0.47s"></i><i style="--v:24%;--d:0.58s"></i></div><div class="record" aria-hidden="true"></div><div><strong>Café de Janela</strong><small>Lo-fi · Café</small><span role="status">Stopped</span></div></div>
+  <div class="playtime"><output id="elapsed">0:00</output><input type="range" aria-label="Position" id="seek" min="0" max="283" value="0" step="1"><output id="total">1:53</output></div>
+  <div class="actions player-buttons"><button class="raised" id="previous" aria-label="Previous track">◀◀</button><button class="raised" id="play">Play</button><button class="raised" id="stopDeck" aria-label="Stop">■</button><button class="raised" id="next" aria-label="Next track">▶▶</button></div>
+  <div class="volume">Volume <input type="range" min="0" max="100" value="35" id="volume" aria-label="Player volume"><button class="raised" id="deckMute" aria-pressed="false" aria-label="Mute player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="waves" d="M17 8q4 4 0 8m3-11q6 7 0 14"/></svg></button></div>
+  <div class="disc-filter"><label for="music-category">Category</label><select id="music-category"></select><output class="disc-count" for="music-category"></output></div>
+  <div class="album inset" aria-label="Tracks"></div>
+  <p>PO95 · Lo-fi &nbsp; / &nbsp; <a href="#creditos">Credits</a></p>
+  <audio id="deck" preload="none"></audio>
+ </div>
+</section>
+
+  </div>
+  <a class="fallback" href="#room">Back to the computer</a>
+  <nav id="menu" class="raised" aria-label="Start menu" hidden>
+    <strong>PO<span>95</span></strong>
+    <div><a href="#curriculo"><img src="cv.svg" alt="">CV</a><a href="#contacto"><img src="mail.svg" alt="">Contact</a><div id="programs"></div><hr><a href="index.html" class="locale-change"><img src="pc.svg" alt="">Language <span>· EN</span></a><a href="#login"><img src="po95.svg" alt="">Log on…</a><a href="#creditos"><img src="pc.svg" alt="">Credits</a>
+    <button id="shutdown"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v9M6.5 5.4a9 9 0 1 0 11 0"/></svg>Shut down…</button></div>
+  </nav>
+  <footer>
+    <button class="raised" id="start" aria-expanded="false" aria-controls="menu"><img src="po95.svg" alt="">Start</button>
+    <div id="tasks"></div>
+    <div class="tray inset"><a href="index.html" aria-label="Language" class="locale-change">EN</a><button class="audio" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="mute" d="m17 10 5 5m0-5-5 5"/><path class="waves" d="M17 8q4 4 0 8m3-11q6 7 0 14"/></svg></button><time id="clock"></time></div>
+  </footer>
+</main>
+<dialog class="raised" aria-labelledby="question">
+  <h2 id="question">Shut down the computer?</h2>
+  <p>Turn it on again whenever you want. Shutting down ends online games. Pedro OS saves your notes in this tab when possible.</p>
+  <form method="dialog" class="actions"><button class="raised" value="cancel" autofocus>Cancel</button><button class="raised" value="off">Shut down</button></form>
+</dialog>
+</body></html>

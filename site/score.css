@@ -1,0 +1,52 @@
+/* Keep the score control's existing meter dimensions, even in a short game window. */
+#snake .sc-button{cursor:pointer;touch-action:manipulation;box-shadow:inset 1px 1px #fff,inset -2px -2px #070914,inset 2px 2px #8997ae,inset -3px -3px #49576b}
+#snake .sc-button:hover{background:#152c43}
+#snake .sc-button:focus-visible{outline:2px dashed #ffe678;outline-offset:-4px}
+#snake .sc-button:active{box-shadow:inset 2px 2px #000,inset -1px -1px white}
+#snake .sc-button .cl-i-trophy{color:#ffdc68}
+#snake .sc-button span span{text-decoration:underline;text-underline-offset:2px}
+
+#snake-scores.raised{
+  box-sizing:border-box;width:min(420px,95vw);max-width:95vw;max-height:92vh;max-height:92dvh;
+  overflow:auto;overscroll-behavior:contain;color:#101425;background:var(--silver,#c5c6c5);
+  padding:4px;font:14px/1.35 Tahoma,Arial,sans-serif;user-select:text;overflow-wrap:anywhere;
+  border:0;box-shadow:inset 1px 1px #fff,inset -1px -1px #000,inset -2px -2px #666,5px 5px #0006
+}
+#snake-scores::backdrop{background:#00112577}
+#snake-scores :is(h2,h3,p,ol){margin:0;padding:0}
+#snake-scores :is(header,.sc-head,.sc-row){display:flex;align-items:center;justify-content:space-between;gap:6px}
+#snake-scores header{position:sticky;top:0;z-index:1;background:linear-gradient(90deg,#000080,#1758ae);padding:3px 4px 3px 9px}
+#snake-scores h2{background:none;color:#fff;font-size:16px}
+#snake-scores h3{font-size:15px}
+#snake-scores button.raised{flex:none;padding:5px 12px;min-height:34px;font-size:14px}
+#snake-scores button:disabled{color:#51535c;background:#c8c8c8;cursor:default}
+#snake-scores button.sc-close{font:bold 23px/1 Tahoma,Arial,sans-serif;min-width:34px;padding:0}
+#snake-scores .sc-content{padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+#snake-scores .sc-stats{display:grid;grid-template-columns:1fr 1fr;padding:9px 5px;background:#101a27;color:#fff4b8;text-align:center}
+#snake-scores .sc-stats div{display:flex;flex-direction:column;justify-content:space-between;gap:3px;padding:0 6px}
+#snake-scores .sc-stats div+div{border-left:1px solid #536478}
+#snake-scores .sc-stats b{color:#9dfc91;font:bold 24px/1.2 Consolas,'Courier New',monospace}
+#snake-scores .sc-list{
+  list-style:none;overflow:auto;max-height:clamp(110px,29vh,300px);max-height:clamp(110px,29dvh,300px);
+  padding:3px;background:#fcfcfc;scrollbar-color:#94969c #e4e6ed
+}
+#snake-scores li{display:grid;grid-template-columns:25px 1fr auto;gap:6px;min-height:29px;align-items:center;padding:3px 8px}
+#snake-scores li:nth-child(even){background:#edf1f7}
+#snake-scores li:first-child{background:#fff0bf;font-weight:bold}
+#snake-scores li span:first-child{color:#555764}
+#snake-scores li span:last-child{font:bold 16px/1.1 Consolas,'Courier New',monospace;color:#002777}
+#snake-scores .sc-status{font-weight:bold;color:#0f2863}
+#snake-scores .sc-status:empty{display:none}
+#snake-scores .sc-send{padding-top:7px;border-top:1px solid #858589}
+#snake-scores .sc-row{align-items:stretch;margin:4px 0 7px}
+#snake-scores input{min-width:0;flex:1;background:#fff;color:#111;min-height:38px;border:2px inset #e4e4e4;font-size:16px;padding:4px 7px}
+#snake-scores #sc-privacy{font-size:13px;color:#242835}
+#snake-scores :focus-visible{outline:2px dashed navy;outline-offset:-4px}
+@media (pointer:coarse){
+  #snake-scores button.raised{min-height:41px}
+  #snake-scores button.sc-close{min-width:41px}
+}
+@media (max-width:359px){
+  #snake-scores .sc-row{align-items:stretch;flex-direction:column}
+  #snake-scores .sc-content{padding:7px}
+}

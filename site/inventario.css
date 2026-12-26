@@ -1,0 +1,96 @@
+.po-inv {
+  container-type:inline-size;
+  min-height:0;
+  flex:1;
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:0 3px 4px;
+  font:14px/1.35 Tahoma,Arial,sans-serif;
+  color:#121621;
+}
+.po-inv [hidden]{display:none!important}
+.po-inv .inv-demo {
+  background:#084550;
+  color:#fff;
+  padding:5px 8px;
+}
+.po-inv .inv-tools,.po-inv .inv-confirm,.po-inv .inv-filter,.po-inv .inv-change {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px;
+  margin:5px 0;
+}
+.po-inv .inv-confirm {
+  background:#fff6cd;
+  padding:8px;
+}
+.po-inv .inv-confirm span {flex-basis:100%}
+.po-inv .inv-tools button:last-child {margin-left:auto}
+.po-inv button.raised {font-size:14px;min-height:33px;padding:4px 10px}
+.po-inv button.raised:disabled {color:#505050;cursor:default}
+.po-inv label {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+.po-inv input.inset {
+  border:0;
+  color:#071531;
+  padding:5px 7px;
+  background:white;
+  height:32px;
+  font-size:16px;
+}
+.po-inv input:focus-visible {outline:2px solid #064892;outline-offset:-3px}
+.po-inv input[aria-invalid=true]{background:#ffe5d4}
+.po-inv .inv-filter label:first-child {flex:1}
+.po-inv .inv-search {flex:1;min-width:0;width:180px}
+.po-inv .inv-low {width:17px;height:17px;margin:5px 0 5px 5px}
+.po-inv .inv-table {padding:2px;background:white}
+.po-inv .inv-row {
+  display:grid;
+  grid-template-columns:58px 1fr 65px 56px 83px;
+  align-items:center;
+  width:100%;
+  min-height:31px;
+  border-bottom:1px solid #dbdbdb;
+  text-align:left;
+  font-variant-numeric:tabular-nums;
+}
+.po-inv .inv-heading {background:#d6d6d6;font-weight:bold;min-height:25px;border-bottom:1px solid #888}
+.po-inv .inv-row span {padding:2px 6px}
+.po-inv .inv-row span:nth-child(3),.po-inv .inv-row span:nth-child(4) {text-align:right}
+.po-inv .inv-row span:last-child{text-align:center}
+.po-inv button.inv-row:hover {background:#e1eeee}
+.po-inv .inv-warning span:last-child {color:#8c240a;font-weight:bold}
+.po-inv button.inv-row[aria-pressed=true] {color:white;background:#000080}
+.po-inv .inv-warning[aria-pressed=true] span:last-child {color:#fff1ac}
+.po-inv .inv-selection {margin:5px 0 0;font-weight:bold}
+.po-inv .inv-qty {width:72px;text-align:right}
+.po-inv .inv-change button {min-width:82px}
+.po-inv .inv-message {margin-top:5px;padding:5px 7px;font-size:13px}
+.po-inv .inv-message.inv-error {color:#781907;background:#fff0d6}
+.po-inv .inv-history {background:#fffef6;padding:12px}
+.po-inv .inv-history>strong {color:#000080;font-size:17px}
+.po-inv .inv-history ol {list-style:none;padding:0;margin:6px 0 0}
+.po-inv .inv-history li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding-block:7px;border-top:1px dotted #8d8d8d}
+@media(pointer:coarse){
+  .po-inv button.inv-row,.po-inv button.raised {min-height:40px}
+}
+@container (max-width:460px){
+  .po-inv .inv-filter label:first-child {flex-basis:100%}
+  .po-inv .inv-tools {gap:3px}
+  .po-inv .inv-tools button.raised {font-size:13px;padding:4px 6px}
+  .po-inv .inv-row {grid-template-columns:39px 1fr 37px 38px 62px;font-size:13px}
+  .po-inv .inv-row span {padding:3px}
+  .po-inv .inv-change label {flex-basis:100%}
+  .po-inv .inv-change button {flex:1}
+  .po-inv .inv-qty {flex:1;min-width:0}
+}
+@container (max-width:310px){
+  .po-inv .inv-tools button {flex:1;line-height:1.15}
+  .po-inv .inv-row {grid-template-columns:33px 1fr 31px 31px 55px;font-size:12px}
+  .po-inv .inv-row span {padding:3px 1px}
+}
