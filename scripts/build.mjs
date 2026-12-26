@@ -22,11 +22,17 @@ const resume=n=>/^cv\/(?:pt|en|fr|es)\.pdf$/.test(n);
 if(allowed.filter(resume).length!==4)throw Error('Currículos incompletos.');
 if(allowed.some(n=>!resume(n)&&!/^(?:projetos\/)?[A-Za-z0-9_-]+\.(?:js|html|css|mp3|webp|svg|png|txt)$/.test(n)))throw Error('Verifique o inventário.');
 if(JSON.stringify(files(site).sort())!==JSON.stringify(allowed))throw Error('Origem diferente do inventário.');
-if(files(out).some(n=>!allowed.includes(n)))throw Error('Use uma pasta de saída limpa.');
+const preview=process.env.VERCEL_ENV==='preview';
+if(files(out).some(n=>!allowed.includes(n)&&!(preview&&n==='validacao.html')))throw Error('Use uma pasta de saída limpa.');
 for(const name of allowed){
  const data=readFileSync(join(site,name));
  if(createHash('sha256').update(data).digest('hex')!==inventory['site/'+name])throw Error('Conteúdo alterado em '+name);
  const file=join(out,name);
  mkdirSync(dirname(file),{recursive:true});writeFileSync(file,data);
+}
+if(preview){
+ const expected=Object.fromEntries(allowed.filter(resume).map(n=>[n,inventory['site/'+n]]));
+ const html=readFileSync(join(root,'scripts','validation.html'),'utf8');
+ writeFileSync(join(out,'validacao.html'),html.replace('__APPROVED_PDFS__',JSON.stringify(expected)));
 }
 console.log('PO95 · '+allowed.length+' ficheiros em public/');

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-PT">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>PO95 · Verificação da prévia</title>
+<style>body{background:#087e82;color:#172135;font:1rem/1.6 system-ui;margin:0;padding:4vw}main{max-width:42rem;background:#efefea;margin:5vh auto;padding:1.5rem;border:3px outset #ddd}h1{font-size:1.4rem}li{margin:1rem 0}output{font-weight:bold}nav a{margin-right:1rem}</style>
+<main><h1>PO95 · Verificação da prévia</h1>
+<p>Consultas de leitura. Sem envio de e-mails nem registo de pontuações.</p>
+<ol id="results"></ol><p role="status">A verificar…</p>
+<nav><a href="/">Entrada</a><a href="leve.html#curriculo">Currículos</a><a href="leve.html#contacto">Contacto</a></nav>
+</main>
+<script>
+(async()=>{
+ const files=__APPROVED_PDFS__;
+ const show=(label,value)=>{
+   const li=document.createElement('li'),out=document.createElement('output');
+   out.textContent=value;li.append(label+' · ',out);document.getElementById('results').append(li)
+ };
+ async function check(path){
+   try{
+    const response=await fetch('/'+path,{mode:'same-origin',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(15000)});
+    const type=response.headers.get('content-type')?.split(';')[0];
+    const label='HTTP '+response.status+' · ';
+    if(path in files){
+     const hash=await crypto.subtle.digest('SHA-256',await response.arrayBuffer());
+     const hex=Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+     return show(path,label+(type==='application/pdf'&&hex===files[path]?'PDF verificado':'verificar tipo ou hash'));
+    }
+    const result=await response.json();
+    if(response.status===403)return show(path,label+'acesso recusado');
+    if(path==='api/snake')show(path,label+(response.ok&&Array.isArray(result.scores)?'classificação disponível':'classificação indisponível'));
+    else show(path,label+(response.ok&&result.enabled===true?'envio configurado':'envio inativo'));
+   }catch{show(path,'sem resposta válida')}
+ }
+ for(const item of ['api/contacto','api/snake',...Object.keys(files)])await check(item);
+ document.querySelector('[role=status]').textContent='Consultas concluídas.';
+})()
+</script>
+</html>
